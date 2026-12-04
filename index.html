@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>zongyan.log — 游宗諺的數位行銷、AI 與開發筆記</title>
+  <title>zongyan.log — 游宗諺</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
@@ -11,8 +11,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'Noto Sans TC', 'system-ui', '-apple-system', 'sans-serif'],
-            serif: ['Noto Serif TC', 'Georgia', 'serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans TC', 'sans-serif'],
           }
         }
       }
@@ -24,7 +23,9 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     body {
-      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Noto Sans TC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
     .line-clamp-2 {
       display: -webkit-box;
@@ -39,14 +40,15 @@
       overflow: hidden;
     }
     .prose-custom h2 {
-      font-size: 1.375rem;
-      font-weight: 700;
-      margin-top: 1.75rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-top: 2rem;
       margin-bottom: 0.75rem;
-      line-height: 1.4;
+      line-height: 1.3;
     }
     .prose-custom p {
-      margin-bottom: 1.125rem;
+      margin-bottom: 1.25rem;
       line-height: 1.8;
     }
     .prose-custom ul {
@@ -59,1076 +61,254 @@
       line-height: 1.75;
     }
     .prose-custom blockquote {
-      border-left: 3px solid #6366f1;
-      padding-left: 1rem;
-      margin: 1.25rem 0;
+      border-left: 3px solid #0071e3;
+      padding-left: 1.125rem;
+      margin: 1.5rem 0;
       font-style: italic;
       opacity: 0.9;
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+<body class="bg-[#fbfbfd] text-[#1d1d1f] dark:bg-black dark:text-[#f5f5f7] transition-colors duration-300 min-h-screen flex flex-col">
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <button id="brandLogoBtn" type="button" class="flex items-center gap-2.5 text-left group shrink-0">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-bold text-base flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">Z</span>
-        <div>
-          <div class="font-bold text-base tracking-tight leading-none">zongyan.log</div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">行銷 × AI × 網頁開發</div>
-        </div>
+  <!-- Apple-style Frosted Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#fbfbfd]/80 dark:bg-[#161617]/80 border-b border-[#d2d2d7]/60 dark:border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-4">
+      <button id="brandLogoBtn" type="button" class="flex items-center gap-2 text-left shrink-0 group">
+        <span class="font-semibold text-[15px] tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">zongyan.log</span>
       </button>
 
-      <nav class="flex items-center gap-1 sm:gap-2">
-        <button id="navHomeBtn" type="button" data-view="home" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+      <nav class="flex items-center gap-4 sm:gap-7">
+        <button id="navHomeBtn" type="button" data-view="home" class="nav-tab text-xs font-medium text-[#1d1d1f] dark:text-white transition-opacity">
           文章
         </button>
-        <button id="navProjectsBtn" type="button" data-view="projects" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+        <button id="navProjectsBtn" type="button" data-view="projects" class="nav-tab text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
           作品集
         </button>
-        <button id="navAboutBtn" type="button" data-view="about" class="nav-tab px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+        <button id="navAboutBtn" type="button" data-view="about" class="nav-tab text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
           關於我
         </button>
-        <button id="navWriteBtn" type="button" class="ml-1 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
-          <i data-lucide="pen-square" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">寫文章</span>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="navWriteBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>寫文章</span>
         </button>
-        <button id="themeToggleBtn" type="button" aria-label="切換深淺色模式" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+        <button id="themeToggleBtn" type="button" aria-label="切換深淺色模式" class="p-1.5 rounded-full text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
           <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+  <main class="flex-1 w-full">
 
     <!-- HOME VIEW -->
-    <section id="homeView" class="space-y-8">
-      <!-- Intro Banner -->
-      <div class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
-        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-indigo-500/20 blur-2xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-medium backdrop-blur-sm">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              數位行銷暨跨境商務 × 創意科技實作
-            </div>
-            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
-              記錄數位行銷、AI 影音與網頁開發的實戰筆記
-            </h1>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              嗨，我是游宗諺（Zong-Yan You）。這裡整理了我在數位行銷、生成式 AI 工作流與前端網頁開發上的實驗與作品。
-            </p>
+    <section id="homeView" class="space-y-4 pb-16">
+      <!-- Apple-style Hero Section -->
+      <div class="bg-[#f5f5f7] dark:bg-[#161617] border-b border-[#d2d2d7]/50 dark:border-white/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center space-y-5">
+          <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#0071e3] dark:text-[#2997ff]">
+            游宗諺 · Zong-Yan You
+          </p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-[#1d1d1f] dark:text-[#f5f5f7]">
+            數位行銷、AI 影音與網頁開發。
+          </h1>
+          <p class="max-w-2xl mx-auto text-base sm:text-xl text-[#6e6e73] dark:text-[#a1a1a6] font-normal leading-relaxed">
+            龍華科技大學數位行銷暨跨境商務系。在這裡記錄創作工作流、前端實驗與上線作品。
+          </p>
+          <div class="pt-3 flex items-center justify-center gap-4 flex-wrap">
+            <button id="heroProjectsBtn" type="button" class="px-6 py-2.5 rounded-full text-sm font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
+              探索作品集
+            </button>
+            <button id="heroAboutBtn" type="button" class="inline-flex items-center gap-1 px-5 py-2.5 rounded-full text-sm font-medium text-[#0066cc] dark:text-[#2997ff] hover:underline">
+              <span>認識作者</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
           </div>
-          <div class="flex items-center gap-4 shrink-0 bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/10">
-            <div class="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-lg ring-2 ring-indigo-400/60 shrink-0">
-              ZY
-            </div>
-            <div>
-              <div class="font-semibold text-sm">游宗諺 · zongyan</div>
-              <div class="text-xs text-slate-300 mt-0.5">龍華科技大學 · 數位行銷</div>
-              <div class="flex items-center gap-3 mt-2 text-xs text-indigo-200">
-                <span id="statTotalPosts">3 篇文章</span>
-                <span>·</span>
-                <span id="statTotalBookmarks">0 已收藏</span>
-              </div>
-            </div>
+          <div class="pt-2 text-xs text-[#86868b]">
+            <span id="statTotalPosts">3 篇文章</span> · <span id="statTotalBookmarks">0 已收藏</span>
           </div>
         </div>
       </div>
 
-      <!-- Featured Live Projects Strip -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- 個人 AI Agent -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex items-center justify-between gap-4">
-          <div class="flex items-start gap-3.5 min-w-0">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <i data-lucide="bot" class="w-5 h-5"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">AI 專案</span>
-                <h2 class="font-bold text-sm sm:text-base truncate">個人 AI Agent</h2>
+      <!-- Apple 2-Column Promo Tiles: 個人 AI Agent & 終極密碼 -->
+      <div class="max-w-6xl mx-auto px-3 sm:px-4 pt-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <!-- Tile 1: 個人 AI Agent (Dark Obsidian Tile) -->
+          <div class="rounded-3xl bg-black dark:bg-[#161617] text-white p-8 sm:p-12 text-center flex flex-col justify-between min-h-[340px] relative overflow-hidden border border-white/10">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(0,113,227,0.28),transparent_65%)] pointer-events-none"></div>
+            <div class="relative z-10 space-y-2.5">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white/10 mb-1">
+                <i data-lucide="bot" class="w-5 h-5 text-[#2997ff]"></i>
               </div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">
-                部署於 Cloudflare Workers 的個人專屬 AI Agent 網站。
+              <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">個人 AI Agent</h2>
+              <p class="text-sm sm:text-base text-[#a1a1a6] max-w-sm mx-auto">
+                部署於 Cloudflare Workers 的個人專屬智慧助理。
               </p>
-            </div>
-          </div>
-          <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-sm">
-            <span>前往使用</span>
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
-
-        <!-- 終極密碼 -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex items-center justify-between gap-4">
-          <div class="flex items-start gap-3.5 min-w-0">
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <i data-lucide="gamepad-2" class="w-5 h-5"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">線上作品</span>
-                <h2 class="font-bold text-sm sm:text-base truncate">終極密碼互動網頁</h2>
+              <div class="pt-3 flex items-center justify-center gap-4">
+                <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
+                  前往使用
+                </a>
+                <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 text-xs sm:text-sm text-[#2997ff] hover:underline">
+                  <span>開啟網址</span>
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </a>
               </div>
-              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">
-                部署於 Cloudflare Pages 的經典終極密碼互動小遊戲。
-              </p>
+            </div>
+            <div class="relative z-10 pt-6 text-[11px] text-[#6e6e73] font-mono truncate">
+              yujonason84agent.8c267x8g5h.workers.dev
             </div>
           </div>
-          <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm">
-            <span>前往遊玩</span>
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-          </a>
+
+          <!-- Tile 2: 終極密碼 (Light Apple Silver Tile) -->
+          <div class="rounded-3xl bg-[#f5f5f7] dark:bg-[#1d1d1f] text-[#1d1d1f] dark:text-[#f5f5f7] p-8 sm:p-12 text-center flex flex-col justify-between min-h-[340px] relative overflow-hidden border border-[#d2d2d7]/50 dark:border-white/10">
+            <div class="relative z-10 space-y-2.5">
+              <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white dark:bg-black/40 shadow-sm mb-1">
+                <i data-lucide="gamepad-2" class="w-5 h-5 text-[#0071e3] dark:text-[#2997ff]"></i>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">終極密碼</h2>
+              <p class="text-sm sm:text-base text-[#6e6e73] dark:text-[#a1a1a6] max-w-sm mx-auto">
+                部署於 Cloudflare Pages 的經典數字互動網頁遊戲。
+              </p>
+              <div class="pt-3 flex items-center justify-center gap-4">
+                <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
+                  前往遊玩
+                </a>
+                <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 text-xs sm:text-sm text-[#0066cc] dark:text-[#2997ff] hover:underline">
+                  <span>開啟網址</span>
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+            <div class="relative z-10 pt-6 text-[11px] text-[#86868b] font-mono">
+              1234a-eme.pages.dev
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Search & Filter Bar -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
-        <div class="relative w-full md:w-72 shrink-0">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="searchInput" type="search" placeholder="搜尋文章標題、標籤或內容..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-shadow" />
+      <!-- Newsroom Editorial Feed -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 space-y-8">
+        <!-- Search & Filter Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+          <div class="relative w-full md:w-64 shrink-0">
+            <i data-lucide="search" class="w-4 h-4 text-[#86868b] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="searchInput" type="search" placeholder="搜尋筆記..." class="w-full pl-9 pr-4 py-2 rounded-full bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-transparent focus:border-[#0071e3] text-sm focus:outline-none transition-colors" />
+          </div>
         </div>
-      </div>
 
-      <!-- Active Tag Indicator -->
-      <div id="activeTagBanner" class="hidden items-center justify-between px-4 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-sm">
-        <div class="flex items-center gap-2">
-          <i data-lucide="tag" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
-          <span>正在篩選標籤：<strong id="activeTagName" class="text-indigo-700 dark:text-indigo-300"></strong></span>
+        <!-- Active Tag Indicator -->
+        <div id="activeTagBanner" class="hidden items-center justify-between px-4 py-2.5 rounded-2xl bg-[#f5f5f7] dark:bg-[#1d1d1f] text-sm">
+          <div class="flex items-center gap-2">
+            <i data-lucide="tag" class="w-4 h-4 text-[#0071e3]"></i>
+            <span>標籤篩選：<strong id="activeTagName"></strong></span>
+          </div>
+          <button id="clearTagBtn" type="button" class="text-xs font-medium text-[#0066cc] dark:text-[#2997ff] hover:underline">清除</button>
         </div>
-        <button id="clearTagBtn" type="button" class="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline">清除標籤</button>
-      </div>
 
-      <!-- Featured Post -->
-      <div id="featuredPostContainer"></div>
+        <!-- Featured Post -->
+        <div id="featuredPostContainer"></div>
 
-      <!-- Posts Grid -->
-      <div>
-        <div class="flex items-center justify-between mb-4">
-          <h2 id="feedHeading" class="text-lg font-bold tracking-tight">最新文章</h2>
-          <span id="feedCount" class="text-xs text-slate-500 dark:text-slate-400"></span>
-        </div>
-        <div id="postsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-        <div id="emptyState" class="hidden text-center py-16 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 bg-white/50 dark:bg-slate-900/40">
-          <i data-lucide="file-search" class="w-10 h-10 mx-auto text-slate-400 mb-3"></i>
-          <h3 class="font-semibold text-base mb-1">找不到符合條件的文章</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">試著調整搜尋關鍵字、切換分類，或寫一篇新的筆記。</p>
-          <button id="resetFiltersBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity">
-            顯示全部文章
-          </button>
+        <!-- Posts Grid -->
+        <div>
+          <div class="flex items-center justify-between mb-5">
+            <h2 id="feedHeading" class="text-2xl font-semibold tracking-tight">最新文章</h2>
+            <span id="feedCount" class="text-xs text-[#6e6e73] dark:text-[#a1a1a6]"></span>
+          </div>
+          <div id="postsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+          <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-[#f5f5f7] dark:bg-[#161617]">
+            <i data-lucide="file-search" class="w-10 h-10 mx-auto text-[#86868b] mb-3"></i>
+            <h3 class="font-semibold text-base mb-1">找不到符合條件的文章</h3>
+            <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] mb-5">試著調整搜尋關鍵字、切換分類，或寫一篇新的筆記。</p>
+            <button id="resetFiltersBtn" type="button" class="px-5 py-2 rounded-full text-sm font-medium bg-[#0071e3] text-white hover:bg-[#0077ed] transition-colors">
+              顯示全部文章
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- PROJECTS VIEW -->
-    <section id="projectsView" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <h1 class="text-2xl font-bold tracking-tight">我的網頁作品集</h1>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">收錄自己設計與開發部署的 AI 工具與互動網站。</p>
-        </div>
+    <section id="projectsView" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div class="text-center space-y-2 max-w-2xl mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#0071e3] dark:text-[#2997ff]">Portfolio</p>
+        <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">網頁與 AI 作品集</h1>
+        <p class="text-sm sm:text-base text-[#6e6e73] dark:text-[#a1a1a6]">親自設計、開發並部署於 Cloudflare 的線上專案。</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- Project 1: 個人 AI Agent -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-          <div class="h-44 bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-6 flex flex-col justify-between text-white">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">AI 助理</span>
-              <i data-lucide="bot" class="w-6 h-6 opacity-90"></i>
-            </div>
-            <div>
-              <div class="text-2xl font-bold">個人 AI Agent</div>
-              <div class="text-xs text-indigo-100 mt-0.5 truncate">yujonason84agent.8c267x8g5h.workers.dev</div>
-            </div>
+        <div class="rounded-3xl bg-black dark:bg-[#161617] text-white p-8 flex flex-col justify-between min-h-[320px] border border-white/10 relative overflow-hidden">
+          <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(0,113,227,0.22),transparent_55%)] pointer-events-none"></div>
+          <div class="relative z-10 space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-[#2997ff]">AI 助理</span>
+            <h2 class="text-2xl font-semibold tracking-tight">個人 AI Agent</h2>
+            <p class="text-sm text-[#a1a1a6] leading-relaxed">
+              建置並部署於 Cloudflare Workers 的個人專屬 AI Agent 服務，點擊即可直接開啟互動使用。
+            </p>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
-            <div class="space-y-2">
-              <h2 class="font-bold text-lg">個人專屬 AI Agent</h2>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                建置並部署於 Cloudflare Workers 的個人 AI Agent 服務，點擊即可直接開啟互動使用。
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-2">
-                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">AI Agent</span>
-                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Cloudflare Workers</span>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-              <span class="text-xs text-slate-400">狀態：已上線</span>
-              <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
-                <span>開啟網站</span>
-                <i data-lucide="external-link" class="w-4 h-4"></i>
-              </a>
-            </div>
+          <div class="relative z-10 pt-6 mt-6 border-t border-white/10 flex items-center justify-between gap-3">
+            <span class="text-xs text-[#86868b] font-mono truncate">yujonason84agent.8c267x8g5h.workers.dev</span>
+            <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
+              <span>開啟網站</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
         </div>
 
         <!-- Project 2: 終極密碼 -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-          <div class="h-44 bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-700 p-6 flex flex-col justify-between text-white">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">互動網頁遊戲</span>
-              <i data-lucide="gamepad-2" class="w-6 h-6 opacity-90"></i>
-            </div>
-            <div>
-              <div class="text-2xl font-bold">終極密碼</div>
-              <div class="text-xs text-emerald-100 mt-0.5">1234a-eme.pages.dev</div>
-            </div>
+        <div class="rounded-3xl bg-[#f5f5f7] dark:bg-[#1d1d1f] text-[#1d1d1f] dark:text-[#f5f5f7] p-8 flex flex-col justify-between min-h-[320px] border border-[#d2d2d7]/50 dark:border-white/10">
+          <div class="space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-black/40 text-[#0071e3] dark:text-[#2997ff]">互動網頁遊戲</span>
+            <h2 class="text-2xl font-semibold tracking-tight">終極密碼</h2>
+            <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
+              親自開發並透過 Cloudflare Pages 部署上線的經典終極密碼遊戲網站，打開網頁即可直接互動遊玩。
+            </p>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
-            <div class="space-y-2">
-              <h2 class="font-bold text-lg">終極密碼網頁版</h2>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                親自開發並透過 Cloudflare Pages 部署上線的經典終極密碼遊戲網站，打開網頁即可直接互動遊玩。
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-2">
-                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">HTML / CSS / JS</span>
-                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Cloudflare Pages</span>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-              <span class="text-xs text-slate-400">狀態：已上線</span>
-              <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
-                <span>開啟網站</span>
-                <i data-lucide="external-link" class="w-4 h-4"></i>
-              </a>
-            </div>
+          <div class="pt-6 mt-6 border-t border-[#d2d2d7]/60 dark:border-white/10 flex items-center justify-between gap-3">
+            <span class="text-xs text-[#86868b] font-mono">1234a-eme.pages.dev</span>
+            <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
+              <span>開啟網站</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ABOUT VIEW -->
-    <section id="aboutView" class="hidden max-w-4xl mx-auto space-y-8">
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+    <section id="aboutView" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+      <div class="rounded-3xl bg-[#f5f5f7] dark:bg-[#161617] p-8 sm:p-10 border border-[#d2d2d7]/50 dark:border-white/10">
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold text-3xl shadow-md shrink-0">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#1d1d1f] to-[#434348] dark:from-[#0071e3] dark:to-[#2997ff] flex items-center justify-center text-white font-semibold text-2xl shrink-0">
             ZY
           </div>
           <div class="space-y-2">
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-2xl font-bold">游宗諺 (Zong-Yan You)</h1>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">zongyan</span>
-            </div>
-            <p class="text-sm text-slate-600 dark:text-slate-300">
-              龍華科技大學 數位行銷暨跨境商務系｜數位行銷 × AI 視覺創作 × 網頁開發
+            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">游宗諺 (Zong-Yan You)</h1>
+            <p class="text-sm text-[#0071e3] dark:text-[#2997ff] font-medium">
+              龍華科技大學 數位行銷暨跨境商務系
             </p>
-            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
               我相信好的數位產品需要同時具備「品牌敘事力」與「技術實作力」。平常除了研究跨境商務與品牌視覺，也喜歡用 Python、HTML/Tailwind CSS、Cloudflare Workers 與 Cloudflare Pages 打造個人 AI Agent 與互動網頁作品。
             </p>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-            <div class="flex items-center gap-2 font-semibold text-sm mb-1.5 text-indigo-600 dark:text-indigo-400">
-              <i data-lucide="palette" class="w-4 h-4"></i>
-              品牌企劃與行銷
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-8 border-t border-[#d2d2d7]/60 dark:border-white/10">
+          <div class="p-5 rounded-2xl bg-white dark:bg-[#1d1d1f]">
+            <div class="flex items-center gap-2 font-semibold text-sm mb-1.5">
+              <i data-lucide="palette" class="w-4 h-4 text-[#0071e3]"></i>
+              數位行銷與企劃
             </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              聚焦數位行銷視覺定位、跨境電商內容策略與產品敘事設計。
+            <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
+              聚焦數位行銷定位、跨境電商內容策略與產品敘事設計。
             </p>
           </div>
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-            <div class="flex items-center gap-2 font-semibold text-sm mb-1.5 text-violet-600 dark:text-violet-400">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-              AI 視覺與影音剪輯
-            </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              結合 Midjourney、Sora 生成式影像與 Final Cut Pro 剪輯節奏，快速產出高質感行銷素材。
-            </p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
-            <div class="flex items-center gap-2 font-semibold text-sm mb-1.5 text-sky-600 dark:text-sky-400">
-              <i data-lucide="code-2" class="w-4 h-4"></i>
-              網頁開發與 AI Agent
-            </div>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              運用 HTML、Tailwind CSS、Cloudflare Workers 與 Pages，打造個人 AI Agent 與終極密碼等互動網站。
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Newsletter Card -->
-      <div class="rounded-2xl bg-indigo-600 text-white p-6 sm:p-8 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="space-y-1.5 max-w-lg">
-          <h2 class="text-lg font-bold">訂閱部落格更新通知</h2>
-          <p class="text-sm text-indigo-100">
-            有新的數位行銷筆記、AI 影音實驗或前端開發分享時，第一時間收到通知。
-          </p>
-        </div>
-        <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
-          <input id="newsletterEmail" type="email" required placeholder="輸入你的 Email" class="px-4 py-2.5 rounded-xl text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-white/80 min-w-[220px]" />
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white transition-colors shrink-0">
-            訂閱筆記
-          </button>
-        </form>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-      <div>© 2026 zongyan.log · 游宗諺 (Zong-Yan You). Built with HTML &amp; Tailwind CSS.</div>
-      <div class="flex items-center gap-4">
-        <button id="footerHomeBtn" type="button" class="hover:text-slate-900 dark:hover:text-white transition-colors">全部文章</button>
-        <button id="footerProjectsBtn" type="button" class="hover:text-slate-900 dark:hover:text-white transition-colors">作品集</button>
-        <button id="footerAboutBtn" type="button" class="hover:text-slate-900 dark:hover:text-white transition-colors">關於作者</button>
-        <button id="footerWriteBtn" type="button" class="hover:text-slate-900 dark:hover:text-white transition-colors">發表新文章</button>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ARTICLE READER MODAL -->
-  <div id="readerModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
-    <div class="max-w-3xl mx-auto my-4 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-        <div class="flex items-center gap-2">
-          <span id="readerCategory" class="px-2.5 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"></span>
-          <span id="readerDate" class="text-xs text-slate-500 dark:text-slate-400"></span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button id="readerLikeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            <i data-lucide="heart" class="w-4 h-4"></i>
-            <span id="readerLikeCount">0</span>
-          </button>
-          <button id="readerBookmarkBtn" type="button" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="收藏文章">
-            <i data-lucide="bookmark" class="w-4 h-4"></i>
-          </button>
-          <button id="readerDeleteBtn" type="button" class="hidden p-2 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors" aria-label="刪除文章">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
-          <button id="closeReaderBtn" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="關閉閱讀視窗">
-            <i data-lucide="x" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <article class="p-6 sm:p-8">
-        <h1 id="readerTitle" class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-4"></h1>
-        <div class="flex items-center justify-between flex-wrap gap-3 mb-6 pb-5 border-b border-slate-200 dark:border-slate-800">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold text-xs">ZY</div>
-            <div>
-              <div class="text-sm font-semibold">游宗諺</div>
-              <div id="readerReadTime" class="text-xs text-slate-500 dark:text-slate-400"></div>
-            </div>
-          </div>
-          <div id="readerTags" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <div id="readerCoverBanner" class="w-full h-44 sm:h-52 rounded-xl mb-6 flex items-center justify-center text-white font-semibold text-xl tracking-wide shadow-inner"></div>
-
-        <div id="readerBody" class="prose-custom text-slate-700 dark:text-slate-300 text-base"></div>
-
-        <!-- Comments Section -->
-        <div class="mt-10 pt-8 border-t border-slate-200 dark:border-slate-800">
-          <h3 class="font-bold text-base mb-4 flex items-center gap-2">
-            <i data-lucide="message-square" class="w-4 h-4 text-indigo-500"></i>
-            讀者留言 (<span id="readerCommentCount">0</span>)
-          </h3>
-
-          <form id="commentForm" class="space-y-3 mb-6 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input id="commentAuthor" type="text" required placeholder="你的暱稱" class="px-3.5 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              <input id="commentText" type="text" required placeholder="寫下你的想法或回饋..." class="sm:col-span-2 px-3.5 py-2 rounded-lg text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div class="flex justify-end">
-              <button type="submit" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
-                送出留言
-              </button>
-            </div>
-          </form>
-
-          <div id="commentsList" class="space-y-3"></div>
-        </div>
-      </article>
-    </div>
-  </div>
-
-  <!-- WRITE NEW POST MODAL -->
-  <div id="editorModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
-    <div class="max-w-2xl mx-auto my-6 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800">
-        <h2 class="font-bold text-lg flex items-center gap-2">
-          <i data-lucide="pen-tool" class="w-5 h-5 text-indigo-600"></i>
-          發表新文章
-        </h2>
-        <button id="closeEditorBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <form id="postForm" class="p-6 space-y-4">
-        <div>
-          <label for="postTitleInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">文章標題 *</label>
-          <input id="postTitleInput" type="text" required placeholder="例如：用 Cloudflare Pages 部署我的個人作品集" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="postCategoryInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">分類</label>
-            <select id="postCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="數位行銷">數位行銷</option>
-              <option value="AI 影音創作">AI 影音創作</option>
-              <option value="網頁開發">網頁開發</option>
-              <option value="生活隨筆">生活隨筆</option>
-            </select>
-          </div>
-          <div>
-            <label for="postTagsInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">標籤（以逗號分隔）</label>
-            <input id="postTagsInput" type="text" placeholder="AI, Tailwind, 筆記" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-        </div>
-        <div>
-          <label for="postCoverSelect" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">封面主題色</label>
-          <select id="postCoverSelect" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="from-indigo-600 via-violet-600 to-purple-700">暮光靛紫（品牌與企劃）</option>
-            <option value="from-rose-500 via-amber-500 to-orange-500">暖陽橘紅（AI 與影音創作）</option>
-            <option value="from-sky-600 via-cyan-600 to-teal-600">極光青藍（前端與部署）</option>
-          </select>
-        </div>
-        <div>
-          <label for="postExcerptInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">文章摘要 *</label>
-          <input id="postExcerptInput" type="text" required placeholder="一兩句話概括這篇文章的重點..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-        <div>
-          <label for="postBodyInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">內文（支援 ## 標題、- 清單、> 引言） *</label>
-          <textarea id="postBodyInput" rows="7" required placeholder="## 前言&#10;在這裡寫下你的想法...&#10;&#10;- 重點一&#10;- 重點二" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono"></textarea>
-        </div>
-        <div class="flex items-center justify-end gap-2.5 pt-2">
-          <button id="cancelEditorBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
-            取消
-          </button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">
-            發佈文章
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- DELETE CONFIRM MODAL -->
-  <div id="confirmDeleteModal" class="fixed inset-0 z-[60] hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-sm w-full bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-xl border border-slate-200 dark:border-slate-800 space-y-4">
-      <h3 class="font-bold text-base">確定要刪除這篇文章嗎？</h3>
-      <p class="text-sm text-slate-500 dark:text-slate-400">刪除後將無法復原這篇自行發佈的筆記。</p>
-      <div class="flex justify-end gap-2">
-        <button id="cancelDeleteBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">取消</button>
-        <button id="confirmDeleteBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white">確認刪除</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-lg">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
-    <span id="toastMsg"></span>
-  </div>
-
-  <script>
-    (function () {
-      const STORAGE_KEY = 'zongyan_blog_clean_v4';
-
-      const defaultPosts = [
-        {
-          id: 'post-brand-storytelling',
-          title: '從品牌視覺到跨境敘事：數位行銷企劃實戰筆記',
-          category: '數位行銷',
-          date: '2026-12-01',
-          readTime: '5 分鐘閱讀',
-          featured: true,
-          isCustom: false,
-          gradient: 'from-indigo-600 via-violet-600 to-purple-700',
-          tags: ['品牌企劃', '數位行銷', '視覺定位'],
-          excerpt: '拆解如何從色彩情緒板、包裝語言到數位觸點，為品牌建立一致且具辨識度的敘事系統。',
-          likes: 28,
-          comments: [
-            { author: '小宇', text: '把情緒板和數位體驗串在一起很有系統感！', time: '2026-12-02' }
-          ],
-          body: `## 為什麼品牌需要一套完整的視覺敘事？
-在數位行銷與跨境商務的專案裡，消費者在滑過手機螢幕的前三秒，就已經對品牌建立了第一印象。核心不只是做出一個好看的 Logo，而是讓文字、色彩與互動體驗說同一件事。
-
-## 企劃落地的三個關鍵步驟
-- **確立核心受眾與語氣**：先定義品牌要跟誰對話、解決什麼痛點，再決定視覺是溫暖極簡還是前衛科技。
-- **建立模組化情緒板**：整理標準色票、字體層級與構圖規範，讓後續的社群貼文與網站頁面保持一致。
-- **把企劃變成可互動的原型**：不讓想法只停留在簡報裡，直接用網頁呈現產品故事與使用情境，測試真實回饋。
-
-> 好的品牌企劃不只是包裝產品，而是替使用者創造一個願意停留與信任的空間。`
-        },
-        {
-          id: 'post-ai-video-workflow',
-          title: 'Midjourney × Sora × Final Cut Pro：我的 AI 影音創作工作流',
-          category: 'AI 影音創作',
-          date: '2026-11-20',
-          readTime: '4 分鐘閱讀',
-          featured: false,
-          isCustom: false,
-          gradient: 'from-rose-500 via-amber-500 to-orange-500',
-          tags: ['Midjourney', 'Sora', 'Final Cut Pro', 'AI 創作'],
-          excerpt: '分享如何將生成式 AI 圖像與影片工具整合進傳統剪輯流程，大幅縮短品牌短影音從發想到成片的時間。',
-          likes: 22,
-          comments: [],
-          body: `## 當生成式 AI 遇上傳統剪輯工作流
-過去製作一支品牌形象短片，往往卡在分鏡繪製與素材拍攝成本；現在透過 Midjourney 與 Sora 搭配 Final Cut Pro，一個人也能完成從概念視覺到成片輸出的完整製作。
-
-## 實戰搭配心得
-- **Midjourney 負責風格定調**：先用精準的光影與材質提示詞產出關鍵幀，確認整體色調與構圖方向。
-- **Sora 補齊動態轉場**：將靜態概念延伸為流暢的鏡頭運動，特別適合抽象品牌氛圍與產品情境展示。
-- **Final Cut Pro 掌握節奏與音效**：最後回到時間軸進行節奏剪輯、調色統一與音效混音，確保成片具備專業的敘事張力。`
-        },
-        {
-          id: 'post-cloudflare-web-craft',
-          title: '用 HTML、Tailwind CSS 與 Cloudflare Pages 快速打造個人作品集',
-          category: '網頁開發',
-          date: '2026-11-08',
-          readTime: '5 分鐘閱讀',
-          featured: false,
-          isCustom: false,
-          gradient: 'from-sky-600 via-cyan-600 to-teal-600',
-          tags: ['HTML', 'Tailwind CSS', 'Cloudflare Pages', '前端開發'],
-          excerpt: '不需要複雜的建置工具鏈，用輕量化前端架構搭配自動化靜態部署，打造載入飛快、易於維護的個人網站。',
-          likes: 35,
-          comments: [],
-          body: `## 輕量化架構帶來的自由度
-很多時候我們只需要一個乾淨、好讀、載入速度快的個人空間來展示作品與文章。選擇純 HTML 搭配 Tailwind CSS，可以省去繁瑣的環境設定，把精力專注在排版細節與互動體驗上。
-
-## 為什麼選擇 Cloudflare Pages 與 Workers？
-- **零門檻自動化部署**：只要將程式碼推上 GitHub，幾秒鐘就能自動完成全球邊緣節點發布。
-- **極佳的存取速度與安全性**：內建 SSL 憑證與全球 CDN 快取，無論從手機或桌機開啟都非常流暢。
-- **適合打造互動小工具與 AI 應用**：像是個人 AI Agent 與「終極密碼」這類專案，部署後就能立刻透過網址分享體驗。`
-        }
-      ];
-
-      let state = {
-        posts: JSON.parse(JSON.stringify(defaultPosts)),
-        likedIds: [],
-        bookmarkedIds: [],
-        darkMode: false,
-        activeView: 'home',
-        activeCategory: '全部',
-        activeTag: '',
-        searchQuery: '',
-        openPostId: null,
-        pendingDeleteId: null
-      };
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed.posts) && parsed.posts.length > 0) state.posts = parsed.posts;
-            if (Array.isArray(parsed.likedIds)) state.likedIds = parsed.likedIds;
-            if (Array.isArray(parsed.bookmarkedIds)) state.bookmarkedIds = parsed.bookmarkedIds;
-            if (typeof parsed.darkMode === 'boolean') state.darkMode = parsed.darkMode;
-          }
-        } catch (e) {}
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            posts: state.posts,
-            likedIds: state.likedIds,
-            bookmarkedIds: state.bookmarkedIds,
-            darkMode: state.darkMode
-          }));
-        } catch (e) {}
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function renderMarkdownLite(md) {
-        const lines = String(md || '').split('\n');
-        let html = '';
-        let inList = false;
-
-        for (let i = 0; i < lines.length; i++) {
-          const line = lines[i].trim();
-          if (!line) {
-            if (inList) { html += '</ul>'; inList = false; }
-            continue;
-          }
-          if (line.startsWith('## ')) {
-            if (inList) { html += '</ul>'; inList = false; }
-            html += '<h2>' + escapeHtml(line.slice(3)) + '</h2>';
-          } else if (line.startsWith('- ')) {
-            if (!inList) { html += '<ul>'; inList = true; }
-            const content = escapeHtml(line.slice(2)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-            html += '<li>' + content + '</li>';
-          } else if (line.startsWith('> ')) {
-            if (inList) { html += '</ul>'; inList = false; }
-            html += '<blockquote>' + escapeHtml(line.slice(2)) + '</blockquote>';
-          } else {
-            if (inList) { html += '</ul>'; inList = false; }
-            const content = escapeHtml(line).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-            html += '<p>' + content + '</p>';
-          }
-        }
-        if (inList) html += '</ul>';
-        return html;
-      }
-
-      let toastTimer = null;
-      function showToast(msg) {
-        const toast = document.getElementById('toast');
-        document.getElementById('toastMsg').textContent = msg;
-        toast.classList.remove('hidden');
-        toast.classList.add('flex');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.add('hidden');
-          toast.classList.remove('flex');
-        }, 2800);
-      }
-
-      function applyTheme() {
-        document.documentElement.classList.toggle('dark', state.darkMode);
-      }
-
-      function switchView(view) {
-        state.activeView = view;
-        document.getElementById('homeView').classList.toggle('hidden', view !== 'home');
-        document.getElementById('projectsView').classList.toggle('hidden', view !== 'projects');
-        document.getElementById('aboutView').classList.toggle('hidden', view !== 'about');
-        document.querySelectorAll('.nav-tab').forEach(btn => {
-          const isActive = btn.dataset.view === view;
-          btn.className = isActive
-            ? 'nav-tab px-3 py-1.5 rounded-lg text-sm font-medium transition-colors bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-            : 'nav-tab px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
-        });
-        if (window.lucide) window.lucide.createIcons();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function getFilteredPosts() {
-        const q = state.searchQuery.trim().toLowerCase();
-        return state.posts.filter(p => {
-          if (state.activeCategory === '已收藏') {
-            if (!state.bookmarkedIds.includes(p.id)) return false;
-          } else if (state.activeCategory !== '全部' && p.category !== state.activeCategory) {
-            return false;
-          }
-          if (state.activeTag && !p.tags.includes(state.activeTag)) return false;
-          if (q) {
-            const hay = (p.title + ' ' + p.excerpt + ' ' + p.body + ' ' + p.tags.join(' ') + ' ' + p.category).toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-      }
-
-      function renderCategories() {
-        const categories = ['全部', '數位行銷', 'AI 影音創作', '網頁開發', '生活隨筆', '已收藏'];
-        const bar = document.getElementById('categoryFilterBar');
-        bar.innerHTML = categories.map(cat => {
-          const active = state.activeCategory === cat;
-          const cls = active
-            ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800';
-          return `<button type="button" data-category="${escapeHtml(cat)}" class="category-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${cls}">${escapeHtml(cat)}</button>`;
-        }).join('');
-
-        bar.querySelectorAll('.category-pill').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.activeCategory = btn.dataset.category;
-            renderApp();
-          });
-        });
-      }
-
-      function renderApp() {
-        applyTheme();
-        renderCategories();
-
-        document.getElementById('statTotalPosts').textContent = `${state.posts.length} 篇文章`;
-        document.getElementById('statTotalBookmarks').textContent = `${state.bookmarkedIds.length} 已收藏`;
-
-        const tagBanner = document.getElementById('activeTagBanner');
-        if (state.activeTag) {
-          document.getElementById('activeTagName').textContent = '#' + state.activeTag;
-          tagBanner.classList.remove('hidden');
-          tagBanner.classList.add('flex');
-        } else {
-          tagBanner.classList.add('hidden');
-          tagBanner.classList.remove('flex');
-        }
-
-        const filtered = getFilteredPosts();
-        const showFeatured = state.activeCategory === '全部' && !state.activeTag && !state.searchQuery.trim() && filtered.length > 0;
-        const featuredContainer = document.getElementById('featuredPostContainer');
-        let gridPosts = filtered;
-
-        if (showFeatured) {
-          const feat = filtered.find(p => p.featured) || filtered[0];
-          gridPosts = filtered.filter(p => p.id !== feat.id);
-          const isLiked = state.likedIds.includes(feat.id);
-          const isBookmarked = state.bookmarkedIds.includes(feat.id);
-          featuredContainer.innerHTML = `
-            <article data-open-id="${escapeHtml(feat.id)}" class="post-card cursor-pointer group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all grid grid-cols-1 lg:grid-cols-12">
-              <div class="lg:col-span-6 h-56 lg:h-auto bg-gradient-to-br ${escapeHtml(feat.gradient)} p-8 flex flex-col justify-between text-white relative overflow-hidden">
-                <div class="text-xs font-semibold uppercase tracking-widest opacity-80">${escapeHtml(feat.category)}</div>
-                <div class="text-2xl font-bold leading-snug opacity-95">${escapeHtml(feat.tags[0] || feat.category)}</div>
-              </div>
-              <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
-                <div class="space-y-3">
-                  <div class="flex items-center gap-2 text-xs">
-                    <span class="px-2.5 py-0.5 rounded-full font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">精選文章</span>
-                    <span class="text-slate-500 dark:text-slate-400">${escapeHtml(feat.category)} · ${escapeHtml(feat.date)}</span>
-                  </div>
-                  <h2 class="text-xl sm:text-2xl font-bold tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
-                    ${escapeHtml(feat.title)}
-                  </h2>
-                  <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
-                    ${escapeHtml(feat.excerpt)}
-                  </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                  <div class="flex flex-wrap gap-1.5">
-                    ${feat.tags.slice(0, 3).map(t => `<button type="button" data-tag="${escapeHtml(t)}" class="tag-chip px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950 hover:text-indigo-600">#${escapeHtml(t)}</button>`).join('')}
-                  </div>
-                  <div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 shrink-0">
-                    <span class="inline-flex items-center gap-1 ${isLiked ? 'text-rose-500 font-semibold' : ''}">
-                      <i data-lucide="heart" class="w-3.5 h-3.5"></i> ${feat.likes}
-                    </span>
-                    <span class="inline-flex items-center gap-1 ${isBookmarked ? 'text-indigo-500 font-semibold' : ''}">
-                      <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </article>
-          `;
-        } else {
-          featuredContainer.innerHTML = '';
-        }
-
-        document.getElementById('feedHeading').textContent = showFeatured ? '更多筆記' : (state.activeCategory === '全部' ? '所有文章' : state.activeCategory);
-        document.getElementById('feedCount').textContent = `共 ${filtered.length} 篇`;
-
-        const grid = document.getElementById('postsGrid');
-        const emptyState = document.getElementById('emptyState');
-
-        if (filtered.length === 0) {
-          grid.innerHTML = '';
-          emptyState.classList.remove('hidden');
-        } else {
-          emptyState.classList.add('hidden');
-          grid.innerHTML = gridPosts.map(post => {
-            const isLiked = state.likedIds.includes(post.id);
-            const isBookmarked = state.bookmarkedIds.includes(post.id);
-            return `
-              <article data-open-id="${escapeHtml(post.id)}" class="post-card cursor-pointer group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-                <div class="h-40 bg-gradient-to-br ${escapeHtml(post.gradient)} p-5 flex flex-col justify-between text-white">
-                  <span class="text-[11px] font-semibold uppercase tracking-wider opacity-85">${escapeHtml(post.category)}</span>
-                  <span class="text-lg font-bold opacity-95 line-clamp-1">${escapeHtml(post.tags[0] || post.category)}</span>
-                </div>
-                <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                  <div class="space-y-2.5">
-                    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                      <span class="font-medium text-indigo-600 dark:text-indigo-400">${escapeHtml(post.category)}</span>
-                      <span>${escapeHtml(post.date)} · ${escapeHtml(post.readTime)}</span>
-                    </div>
-                    <h3 class="font-bold text-base leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-2">
-                      ${escapeHtml(post.title)}
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
-                      ${escapeHtml(post.excerpt)}
-                    </p>
-                  </div>
-                  <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                    <div class="flex flex-wrap gap-1">
-                      ${post.tags.slice(0, 2).map(t => `<button type="button" data-tag="${escapeHtml(t)}" class="tag-chip px-2 py-0.5 rounded-md text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 hover:text-indigo-600">#${escapeHtml(t)}</button>`).join('')}
-                    </div>
-                    <div class="flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400 shrink-0">
-                      <span class="inline-flex items-center gap-1 ${isLiked ? 'text-rose-500 font-semibold' : ''}">
-                        <i data-lucide="heart" class="w-3.5 h-3.5"></i> ${post.likes}
-                      </span>
-                      <span class="inline-flex items-center gap-1">
-                        <i data-lucide="message-square" class="w-3.5 h-3.5"></i> ${post.comments.length}
-                      </span>
-                      <span class="${isBookmarked ? 'text-indigo-500' : ''}">
-                        <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            `;
-          }).join('');
-        }
-
-        document.querySelectorAll('.post-card').forEach(card => {
-          card.addEventListener('click', (e) => {
-            const tagBtn = e.target.closest('.tag-chip');
-            if (tagBtn) {
-              e.stopPropagation();
-              state.activeTag = tagBtn.dataset.tag;
-              renderApp();
-              return;
-            }
-            openReader(card.dataset.openId);
-          });
-        });
-
-        if (window.lucide) window.lucide.createIcons();
-      }
-
-      function openReader(postId) {
-        const post = state.posts.find(p => p.id === postId);
-        if (!post) return;
-        state.openPostId = postId;
-
-        document.getElementById('readerCategory').textContent = post.category;
-        document.getElementById('readerDate').textContent = post.date;
-        document.getElementById('readerTitle').textContent = post.title;
-        document.getElementById('readerReadTime').textContent = post.readTime;
-
-        const bannerEl = document.getElementById('readerCoverBanner');
-        bannerEl.className = `w-full h-44 sm:h-52 rounded-xl mb-6 flex items-center justify-center text-white font-semibold text-xl tracking-wide shadow-inner bg-gradient-to-br ${post.gradient}`;
-        bannerEl.textContent = post.category;
-
-        document.getElementById('readerTags').innerHTML = post.tags.map(t =>
-          `<span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#${escapeHtml(t)}</span>`
-        ).join('');
-
-        document.getElementById('readerBody').innerHTML = renderMarkdownLite(post.body);
-        document.getElementById('readerDeleteBtn').classList.toggle('hidden', !post.isCustom);
-
-        updateReaderActionStates(post);
-        renderComments(post);
-
-        const modal = document.getElementById('readerModal');
-        modal.classList.remove('hidden');
-        modal.scrollTop = 0;
-        if (window.lucide) window.lucide.createIcons();
-      }
-
-      function updateReaderActionStates(post) {
-        const isLiked = state.likedIds.includes(post.id);
-        const isBookmarked = state.bookmarkedIds.includes(post.id);
-        document.getElementById('readerLikeCount').textContent = post.likes;
-        document.getElementById('readerLikeBtn').className = isLiked
-          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-rose-200 bg-rose-50 text-rose-600 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-400 transition-colors'
-          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
-        document.getElementById('readerBookmarkBtn').className = isBookmarked
-          ? 'p-2 rounded-lg border border-indigo-200 bg-indigo-50 text-indigo-600 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-400 transition-colors'
-          : 'p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
-      }
-
-      function renderComments(post) {
-        document.getElementById('readerCommentCount').textContent = post.comments.length;
-        const list = document.getElementById('commentsList');
-        if (post.comments.length === 0) {
-          list.innerHTML = '<p class="text-xs text-slate-500 dark:text-slate-400">目前還沒有留言，成為第一個分享想法的人吧！</p>';
-          return;
-        }
-        list.innerHTML = post.comments.map(c => `
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/70 dark:border-slate-800">
-            <div class="flex items-center justify-between text-xs mb-1">
-              <span class="font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(c.author)}</span>
-              <span class="text-slate-400">${escapeHtml(c.time)}</span>
-            </div>
-            <p class="text-sm text-slate-600 dark:text-slate-300">${escapeHtml(c.text)}</p>
-          </div>
-        `).join('');
-      }
-
-      function closeReader() {
-        document.getElementById('readerModal').classList.add('hidden');
-        state.openPostId = null;
-      }
-
-      function openEditor() {
-        document.getElementById('editorModal').classList.remove('hidden');
-      }
-
-      function closeEditor() {
-        document.getElementById('editorModal').classList.add('hidden');
-      }
-
-      document.addEventListener('DOMContentLoaded', () => {
-        loadState();
-        renderApp();
-
-        document.getElementById('brandLogoBtn').addEventListener('click', () => switchView('home'));
-        document.getElementById('navHomeBtn').addEventListener('click', () => switchView('home'));
-        document.getElementById('navProjectsBtn').addEventListener('click', () => switchView('projects'));
-        document.getElementById('navAboutBtn').addEventListener('click', () => switchView('about'));
-        document.getElementById('navWriteBtn').addEventListener('click', openEditor);
-
-        document.getElementById('footerHomeBtn').addEventListener('click', () => switchView('home'));
-        document.getElementById('footerProjectsBtn').addEventListener('click', () => switchView('projects'));
-        document.getElementById('footerAboutBtn').addEventListener('click', () => switchView('about'));
-        document.getElementById('footerWriteBtn').addEventListener('click', openEditor);
-
-        document.getElementById('themeToggleBtn').addEventListener('click', () => {
-          state.darkMode = !state.darkMode;
-          saveState();
-          applyTheme();
-        });
-
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-          state.searchQuery = e.target.value;
-          renderApp();
-        });
-
-        document.getElementById('clearTagBtn').addEventListener('click', () => {
-          state.activeTag = '';
-          renderApp();
-        });
-
-        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-          state.activeCategory = '全部';
-          state.activeTag = '';
-          state.searchQuery = '';
-          document.getElementById('searchInput').value = '';
-          renderApp();
-        });
-
-        document.getElementById('closeReaderBtn').addEventListener('click', closeReader);
-        document.getElementById('readerModal').addEventListener('click', (e) => {
-          if (e.target.id === 'readerModal') closeReader();
-        });
-
-        document.getElementById('readerLikeBtn').addEventListener('click', () => {
-          const post = state.posts.find(p => p.id === state.openPostId);
-          if (!post) return;
-          const idx = state.likedIds.indexOf(post.id);
-          if (idx === -1) {
-            state.likedIds.push(post.id);
-            post.likes += 1;
-          } else {
-            state.likedIds.splice(idx, 1);
-            post.likes = Math.max(0, post.likes - 1);
-          }
-          saveState();
-          updateReaderActionStates(post);
-          renderApp();
-        });
-
-        document.getElementById('readerBookmarkBtn').addEventListener('click', () => {
-          const post = state.posts.find(p => p.id === state.openPostId);
-          if (!post) return;
-          const idx = state.bookmarkedIds.indexOf(post.id);
-          if (idx === -1) {
-            state.bookmarkedIds.push(post.id);
-            showToast('已加入收藏清單');
-          } else {
-            state.bookmarkedIds.splice(idx, 1);
-            showToast('已從收藏移除');
-          }
-          saveState();
-          updateReaderActionStates(post);
-          renderApp();
-        });
-
-        document.getElementById('commentForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const post = state.posts.find(p => p.id === state.openPostId);
-          if (!post) return;
-          const author = document.getElementById('commentAuthor').value.trim();
-          const text = document.getElementById('commentText').value.trim();
-          if (!author || !text) return;
-          post.comments.unshift({ author, text, time: new Date().toISOString().slice(0, 10) });
-          saveState();
-          document.getElementById('commentText').value = '';
-          renderComments(post);
-          renderApp();
-          showToast('留言已發佈');
-        });
-
-        document.getElementById('readerDeleteBtn').addEventListener('click', () => {
-          state.pendingDeleteId = state.openPostId;
-          document.getElementById('confirmDeleteModal').classList.remove('hidden');
-        });
-        document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
-          state.pendingDeleteId = null;
-          document.getElementById('confirmDeleteModal').classList.add('hidden');
-        });
-        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
-          if (state.pendingDeleteId) {
-            state.posts = state.posts.filter(p => p.id !== state.pendingDeleteId);
-            state.likedIds = state.likedIds.filter(id => id !== state.pendingDeleteId);
-            state.bookmarkedIds = state.bookmarkedIds.filter(id => id !== state.pendingDeleteId);
-            saveState();
-            state.pendingDeleteId = null;
-            document.getElementById('confirmDeleteModal').classList.add('hidden');
-            closeReader();
-            renderApp();
-            showToast('文章已刪除');
-          }
-        });
-
-        document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
-        document.getElementById('cancelEditorBtn').addEventListener('click', closeEditor);
-        document.getElementById('editorModal').addEventListener('click', (e) => {
-          if (e.target.id === 'editorModal') closeEditor();
-        });
-
-        document.getElementById('postForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const title = document.getElementById('postTitleInput').value.trim();
-          const category = document.getElementById('postCategoryInput').value;
-          const tagsRaw = document.getElementById('postTagsInput').value.trim();
-          const gradient = document.getElementById('postCoverSelect').value;
-          const excerpt = document.getElementById('postExcerptInput').value.trim();
-          const body = document.getElementById('postBodyInput').value.trim();
-          if (!title || !excerpt || !body) return;
-
-          const tags = tagsRaw ? tagsRaw.split(/[,，]/).map(s => s.trim()).filter(Boolean) : [category];
-          const mins = Math.max(1, Math.ceil(body.length / 300));
-
-          state.posts.unshift({
-            id: 'post-' + Date.now(),
-            title,
-            category,
-            date: new Date().toISOString().slice(0, 10),
-            readTime: `${mins} 分鐘閱讀`,
-            featured: false,
-            isCustom: true,
-            gradient,
-            tags,
-            excerpt,
-            likes: 0,
-            comments: [],
-            body
-          });
-
-          saveState();
-          document.getElementById('postForm').reset();
-          closeEditor();
-          switchView('home');
-          state.activeCategory = '全部';
-          state.activeTag = '';
-          renderApp();
-          showToast('新文章已發佈！');
-        });
-
-        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
-          e.preventDefault();
-          const emailInput = document.getElementById('newsletterEmail');
-          if (!emailInput.value.trim()) return;
-          emailInput.value = '';
-          showToast('感謝訂閱！有新文章時會通知你');
-        });
-      });
-    })();
-  </script>
-</body>
-</html>
+          <div class="p-5 rounded-2xl bg-white dark:bg-[#1d1d1f]">
+            <div class="flex items-center gap-2 font-semibold text-sm mb-1.5">
+              <i data-lucide="sparkles" class="
