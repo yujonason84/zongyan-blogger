@@ -33,12 +33,6 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    .line-clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
     .prose-custom h2 {
       font-size: 1.5rem;
       font-weight: 600;
@@ -69,33 +63,42 @@
     }
   </style>
 </head>
-<body class="bg-[#fbfbfd] text-[#1d1d1f] dark:bg-black dark:text-[#f5f5f7] transition-colors duration-300 min-h-screen flex flex-col">
+<body class="bg-white text-[#1d1d1f] dark:bg-black dark:text-[#f5f5f7] transition-colors duration-300 min-h-screen flex flex-col">
 
-  <!-- Apple-style Frosted Navigation -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#fbfbfd]/80 dark:bg-[#161617]/80 border-b border-[#d2d2d7]/60 dark:border-white/10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-4">
-      <button id="brandLogoBtn" type="button" class="flex items-center gap-2 text-left shrink-0 group">
-        <span class="font-semibold text-[15px] tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">zongyan.log</span>
+  <!-- Apple-style Centered Global Nav -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-[#161617]/85 border-b border-[#d2d2d7]/50 dark:border-white/10">
+    <div class="max-w-5xl mx-auto px-4 h-11 flex items-center justify-between gap-4">
+      <button id="brandLogoBtn" type="button" class="text-[#1d1d1f] dark:text-white font-semibold text-sm tracking-tight shrink-0 flex items-center gap-1.5">
+        <span class="w-5 h-5 rounded-md bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] text-[11px] font-bold flex items-center justify-center">Z</span>
+        <span class="hidden sm:inline">zongyan.log</span>
       </button>
 
-      <nav class="flex items-center gap-4 sm:gap-7">
-        <button id="navHomeBtn" type="button" data-view="home" class="nav-tab text-xs font-medium text-[#1d1d1f] dark:text-white transition-opacity">
-          文章
+      <nav class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar">
+        <button id="navHomeBtn" type="button" data-view="home" class="nav-tab text-xs font-normal text-[#1d1d1f] dark:text-white whitespace-nowrap">
+          首頁
         </button>
-        <button id="navProjectsBtn" type="button" data-view="projects" class="nav-tab text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
+        <button id="navProjectsBtn" type="button" data-view="projects" class="nav-tab text-xs font-normal text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white whitespace-nowrap transition-colors">
           作品集
         </button>
-        <button id="navAboutBtn" type="button" data-view="about" class="nav-tab text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
+        <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="text-xs font-normal text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white whitespace-nowrap transition-colors">
+          AI Agent
+        </a>
+        <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="text-xs font-normal text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white whitespace-nowrap transition-colors">
+          終極密碼
+        </a>
+        <button id="navAboutBtn" type="button" data-view="about" class="nav-tab text-xs font-normal text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white whitespace-nowrap transition-colors">
           關於我
         </button>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="navWriteBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
-          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-          <span>寫文章</span>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="navSearchBtn" type="button" aria-label="搜尋文章" class="p-1 text-[#1d1d1f]/80 dark:text-white/80 hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
+          <i data-lucide="search" class="w-4 h-4"></i>
         </button>
-        <button id="themeToggleBtn" type="button" aria-label="切換深淺色模式" class="p-1.5 rounded-full text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
+        <button id="navWriteBtn" type="button" aria-label="寫文章" class="p-1 text-[#0071e3] dark:text-[#2997ff] hover:opacity-80 transition-opacity" title="發表新文章">
+          <i data-lucide="square-pen" class="w-4 h-4"></i>
+        </button>
+        <button id="themeToggleBtn" type="button" aria-label="切換深淺色模式" class="p-1 text-[#1d1d1f]/80 dark:text-white/80 hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
           <i id="themeIconSun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
         </button>
@@ -107,92 +110,107 @@
   <main class="flex-1 w-full">
 
     <!-- HOME VIEW -->
-    <section id="homeView" class="space-y-4 pb-16">
-      <!-- Apple-style Hero Section -->
-      <div class="bg-[#f5f5f7] dark:bg-[#161617] border-b border-[#d2d2d7]/50 dark:border-white/10">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center space-y-5">
-          <p class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#0071e3] dark:text-[#2997ff]">
-            游宗諺 · Zong-Yan You
-          </p>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08] text-[#1d1d1f] dark:text-[#f5f5f7]">
-            數位行銷、AI 影音與網頁開發。
+    <section id="homeView">
+      <!-- Apple-style Centered Hero -->
+      <div class="bg-[#f5f5f7] dark:bg-[#161617] pt-12 sm:pt-16 pb-10 sm:pb-14 px-4 text-center overflow-hidden">
+        <div class="max-w-4xl mx-auto">
+          <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] leading-[1.08]">
+            zongyan.log
           </h1>
-          <p class="max-w-2xl mx-auto text-base sm:text-xl text-[#6e6e73] dark:text-[#a1a1a6] font-normal leading-relaxed">
-            龍華科技大學數位行銷暨跨境商務系。在這裡記錄創作工作流、前端實驗與上線作品。
+          <p class="mt-2 sm:mt-3 text-lg sm:text-2xl font-normal text-[#1d1d1f] dark:text-[#e5e5ea] tracking-tight">
+            數位行銷、AI 影音創作與網頁開發的實戰筆記。
           </p>
-          <div class="pt-3 flex items-center justify-center gap-4 flex-wrap">
-            <button id="heroProjectsBtn" type="button" class="px-6 py-2.5 rounded-full text-sm font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
-              探索作品集
-            </button>
-            <button id="heroAboutBtn" type="button" class="inline-flex items-center gap-1 px-5 py-2.5 rounded-full text-sm font-medium text-[#0066cc] dark:text-[#2997ff] hover:underline">
-              <span>認識作者</span>
-              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+
+          <!-- Dual Pill CTAs (Exact Apple Hero Style) -->
+          <div class="mt-5 flex items-center justify-center gap-3.5 flex-wrap">
+            <a href="#articlesSection" class="px-5 py-2 rounded-full text-sm font-normal bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
+              閱讀文章
+            </a>
+            <button id="heroProjectsBtn" type="button" class="px-5 py-2 rounded-full text-sm font-normal border border-[#0071e3] text-[#0071e3] dark:border-[#2997ff] dark:text-[#2997ff] hover:bg-[#0071e3] hover:text-white dark:hover:bg-[#2997ff] dark:hover:text-black transition-colors">
+              瀏覽作品集
             </button>
           </div>
-          <div class="pt-2 text-xs text-[#86868b]">
-            <span id="statTotalPosts">3 篇文章</span> · <span id="statTotalBookmarks">0 已收藏</span>
+
+          <!-- Centered Hardware Showcase Mockup (Mirrors Apple Hero Product Visual) -->
+          <div class="mt-10 sm:mt-12 flex items-end justify-center gap-3 sm:gap-5 max-w-2xl mx-auto">
+            <!-- Left Device: 個人 AI Agent -->
+            <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="group w-44 sm:w-56 h-60 sm:h-72 rounded-[28px] bg-[#1d1d1f] p-2.5 shadow-2xl border border-black/20 dark:border-white/15 flex flex-col hover:-translate-y-1.5 transition-transform duration-300">
+              <div class="flex-1 rounded-[20px] bg-gradient-to-b from-[#1c1c1e] via-[#2c2c2e] to-[#0071e3]/40 p-4 flex flex-col justify-between text-left text-white relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-medium text-[#2997ff]">Workers</span>
+                  <i data-lucide="bot" class="w-4 h-4 text-[#2997ff]"></i>
+                </div>
+                <div>
+                  <div class="text-sm sm:text-base font-semibold">個人 AI Agent</div>
+                  <div class="text-[11px] text-white/70 mt-0.5">點擊立即對話體驗</div>
+                </div>
+                <div class="flex items-center gap-1 text-[11px] text-[#2997ff] font-medium">
+                  <span>開啟網站</span>
+                  <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </div>
+              </div>
+            </a>
+
+            <!-- Right Wide Device: 終極密碼 + 部落格預覽 -->
+            <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="group w-60 sm:w-80 h-52 sm:h-64 rounded-[26px] bg-[#1d1d1f] p-2.5 shadow-2xl border border-black/20 dark:border-white/15 flex flex-col hover:-translate-y-1.5 transition-transform duration-300">
+              <div class="flex-1 rounded-[18px] bg-gradient-to-br from-[#f5f5f7] via-[#e8f0fe] to-[#d2e3fc] dark:from-[#2c2c2e] dark:via-[#1c1c1e] dark:to-[#0a84ff]/30 p-4 sm:p-5 flex flex-col justify-between text-left">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#0071e3] text-white">Cloudflare Pages</span>
+                  <i data-lucide="gamepad-2" class="w-4 h-4 text-[#0071e3] dark:text-[#2997ff]"></i>
+                </div>
+                <div>
+                  <div class="text-base sm:text-lg font-semibold text-[#1d1d1f] dark:text-white">終極密碼互動網頁</div>
+                  <div class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] mt-0.5">1234a-eme.pages.dev</div>
+                </div>
+                <div class="inline-flex items-center gap-1 text-xs font-medium text-[#0071e3] dark:text-[#2997ff]">
+                  <span>前往遊玩</span>
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </div>
+              </div>
+            </a>
           </div>
         </div>
       </div>
 
-      <!-- Apple 2-Column Promo Tiles: 個人 AI Agent & 終極密碼 -->
-      <div class="max-w-6xl mx-auto px-3 sm:px-4 pt-2">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-          <!-- Tile 1: 個人 AI Agent (Dark Obsidian Tile) -->
-          <div class="rounded-3xl bg-black dark:bg-[#161617] text-white p-8 sm:p-12 text-center flex flex-col justify-between min-h-[340px] relative overflow-hidden border border-white/10">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_100%,rgba(0,113,227,0.28),transparent_65%)] pointer-events-none"></div>
-            <div class="relative z-10 space-y-2.5">
-              <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white/10 mb-1">
-                <i data-lucide="bot" class="w-5 h-5 text-[#2997ff]"></i>
-              </div>
-              <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">個人 AI Agent</h2>
-              <p class="text-sm sm:text-base text-[#a1a1a6] max-w-sm mx-auto">
-                部署於 Cloudflare Workers 的個人專屬智慧助理。
-              </p>
-              <div class="pt-3 flex items-center justify-center gap-4">
-                <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
-                  前往使用
-                </a>
-                <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 text-xs sm:text-sm text-[#2997ff] hover:underline">
-                  <span>開啟網址</span>
-                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                </a>
-              </div>
+      <!-- Colorful Multi-Tile Showcase Strip (Mirrors Bottom Strip of Apple.com) -->
+      <div class="max-w-[1440px] mx-auto px-2 sm:px-3 pt-3">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
+          <button type="button" data-quick-cat="數位行銷" class="quick-cat-tile group h-40 sm:h-48 rounded-2xl bg-gradient-to-br from-[#0f5c4d] to-[#1e8e76] text-white p-5 flex flex-col justify-between text-left hover:brightness-105 transition-all">
+            <span class="text-xs font-medium opacity-80">Category 01</span>
+            <div>
+              <div class="text-lg sm:text-xl font-semibold">數位行銷</div>
+              <div class="text-xs opacity-80 mt-0.5">品牌與跨境敘事 →</div>
             </div>
-            <div class="relative z-10 pt-6 text-[11px] text-[#6e6e73] font-mono truncate">
-              yujonason84agent.8c267x8g5h.workers.dev
-            </div>
-          </div>
+          </button>
 
-          <!-- Tile 2: 終極密碼 (Light Apple Silver Tile) -->
-          <div class="rounded-3xl bg-[#f5f5f7] dark:bg-[#1d1d1f] text-[#1d1d1f] dark:text-[#f5f5f7] p-8 sm:p-12 text-center flex flex-col justify-between min-h-[340px] relative overflow-hidden border border-[#d2d2d7]/50 dark:border-white/10">
-            <div class="relative z-10 space-y-2.5">
-              <div class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-white dark:bg-black/40 shadow-sm mb-1">
-                <i data-lucide="gamepad-2" class="w-5 h-5 text-[#0071e3] dark:text-[#2997ff]"></i>
-              </div>
-              <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">終極密碼</h2>
-              <p class="text-sm sm:text-base text-[#6e6e73] dark:text-[#a1a1a6] max-w-sm mx-auto">
-                部署於 Cloudflare Pages 的經典數字互動網頁遊戲。
-              </p>
-              <div class="pt-3 flex items-center justify-center gap-4">
-                <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
-                  前往遊玩
-                </a>
-                <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 text-xs sm:text-sm text-[#0066cc] dark:text-[#2997ff] hover:underline">
-                  <span>開啟網址</span>
-                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                </a>
-              </div>
+          <button type="button" data-quick-cat="AI 影音創作" class="quick-cat-tile group h-40 sm:h-48 rounded-2xl bg-gradient-to-br from-[#1d3557] to-[#457b9d] text-white p-5 flex flex-col justify-between text-left hover:brightness-105 transition-all">
+            <span class="text-xs font-medium opacity-80">Category 02</span>
+            <div>
+              <div class="text-lg sm:text-xl font-semibold">AI 影音創作</div>
+              <div class="text-xs opacity-80 mt-0.5">Midjourney × Sora →</div>
             </div>
-            <div class="relative z-10 pt-6 text-[11px] text-[#86868b] font-mono">
-              1234a-eme.pages.dev
+          </button>
+
+          <button type="button" data-quick-cat="網頁開發" class="quick-cat-tile group h-40 sm:h-48 rounded-2xl bg-gradient-to-br from-[#f4e4c1] to-[#e9c46a] text-[#1d1d1f] p-5 flex flex-col justify-between text-left hover:brightness-105 transition-all">
+            <span class="text-xs font-medium opacity-70">Category 03</span>
+            <div>
+              <div class="text-lg sm:text-xl font-semibold">網頁開發</div>
+              <div class="text-xs opacity-75 mt-0.5">HTML × Cloudflare →</div>
             </div>
-          </div>
+          </button>
+
+          <button type="button" data-quick-cat="已收藏" class="quick-cat-tile group h-40 sm:h-48 rounded-2xl bg-gradient-to-br from-[#2b2d42] to-[#4a4e69] text-white p-5 flex flex-col justify-between text-left hover:brightness-105 transition-all">
+            <span class="text-xs font-medium opacity-80">Saved</span>
+            <div>
+              <div class="text-lg sm:text-xl font-semibold">已收藏筆記</div>
+              <div id="tileBookmarkCount" class="text-xs opacity-80 mt-0.5">0 篇文章 →</div>
+            </div>
+          </button>
         </div>
       </div>
 
-      <!-- Newsroom Editorial Feed -->
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 space-y-8">
+      <!-- Articles Section -->
+      <div id="articlesSection" class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-16 space-y-8">
         <!-- Search & Filter Bar -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
@@ -234,7 +252,7 @@
     </section>
 
     <!-- PROJECTS VIEW -->
-    <section id="projectsView" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+    <section id="projectsView" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-14 space-y-10">
       <div class="text-center space-y-2 max-w-2xl mx-auto">
         <p class="text-xs font-semibold uppercase tracking-wider text-[#0071e3] dark:text-[#2997ff]">Portfolio</p>
         <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight">網頁與 AI 作品集</h1>
@@ -282,7 +300,7 @@
     </section>
 
     <!-- ABOUT VIEW -->
-    <section id="aboutView" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+    <section id="aboutView" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-14 space-y-8">
       <div class="rounded-3xl bg-[#f5f5f7] dark:bg-[#161617] p-8 sm:p-10 border border-[#d2d2d7]/50 dark:border-white/10">
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
           <div class="w-20 h-20 rounded-full bg-gradient-to-br from-[#1d1d1f] to-[#434348] dark:from-[#0071e3] dark:to-[#2997ff] flex items-center justify-center text-white font-semibold text-2xl shrink-0">
@@ -354,7 +372,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#6e6e73] dark:text-[#86868b]">
       <div>Copyright © 2026 游宗諺 (zongyan.log). All rights reserved.</div>
       <div class="flex items-center gap-5">
-        <button id="footerHomeBtn" type="button" class="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">文章</button>
+        <button id="footerHomeBtn" type="button" class="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">首頁</button>
         <button id="footerProjectsBtn" type="button" class="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">作品集</button>
         <button id="footerAboutBtn" type="button" class="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">關於我</button>
         <button id="footerWriteBtn" type="button" class="hover:text-[#1d1d1f] dark:hover:text-white transition-colors">寫文章</button>
@@ -506,7 +524,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'zongyan_blog_apple_v1';
+      const STORAGE_KEY = 'zongyan_blog_apple_v2';
 
       const defaultPosts = [
         {
@@ -679,8 +697,8 @@
         document.querySelectorAll('.nav-tab').forEach(btn => {
           const isActive = btn.dataset.view === view;
           btn.className = isActive
-            ? 'nav-tab text-xs font-medium text-[#1d1d1f] dark:text-white transition-opacity'
-            : 'nav-tab text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white transition-colors';
+            ? 'nav-tab text-xs font-medium text-[#1d1d1f] dark:text-white whitespace-nowrap'
+            : 'nav-tab text-xs font-normal text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white whitespace-nowrap transition-colors';
         });
         if (window.lucide) window.lucide.createIcons();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -726,8 +744,8 @@
         applyTheme();
         renderCategories();
 
-        document.getElementById('statTotalPosts').textContent = `${state.posts.length} 篇文章`;
-        document.getElementById('statTotalBookmarks').textContent = `${state.bookmarkedIds.length} 已收藏`;
+        const tileBm = document.getElementById('tileBookmarkCount');
+        if (tileBm) tileBm.textContent = `${state.bookmarkedIds.length} 篇文章 →`;
 
         const tagBanner = document.getElementById('activeTagBanner');
         if (state.activeTag) {
@@ -763,7 +781,7 @@
                   <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] transition-colors">
                     ${escapeHtml(feat.title)}
                   </h2>
-                  <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed line-clamp-3">
+                  <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
                     ${escapeHtml(feat.excerpt)}
                   </p>
                 </div>
@@ -939,9 +957,24 @@
         document.getElementById('navProjectsBtn').addEventListener('click', () => switchView('projects'));
         document.getElementById('navAboutBtn').addEventListener('click', () => switchView('about'));
         document.getElementById('navWriteBtn').addEventListener('click', openEditor);
+        document.getElementById('navSearchBtn').addEventListener('click', () => {
+          switchView('home');
+          setTimeout(() => {
+            const input = document.getElementById('searchInput');
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            input.focus();
+          }, 150);
+        });
 
         document.getElementById('heroProjectsBtn').addEventListener('click', () => switchView('projects'));
-        document.getElementById('heroAboutBtn').addEventListener('click', () => switchView('about'));
+
+        document.querySelectorAll('.quick-cat-tile').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.dataset.quickCat;
+            renderApp();
+            document.getElementById('articlesSection').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
 
         document.getElementById('footerHomeBtn').addEventListener('click', () => switchView('home'));
         document.getElementById('footerProjectsBtn').addEventListener('click', () => switchView('projects'));
