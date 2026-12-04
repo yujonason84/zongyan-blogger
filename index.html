@@ -65,7 +65,7 @@
 </head>
 <body class="bg-white text-[#1d1d1f] dark:bg-black dark:text-[#f5f5f7] transition-colors duration-300 min-h-screen flex flex-col">
 
-  <!-- Apple Global Navigation Bar (44px height) -->
+  <!-- Apple Global Navigation Bar (44px) -->
   <div id="globalNavWrapper" class="sticky top-0 z-50">
     <header class="relative z-50 backdrop-blur-xl bg-[#fbfbfd]/85 dark:bg-[#161617]/85 border-b border-[#d2d2d7]/40 dark:border-white/10">
       <div class="max-w-[1024px] mx-auto px-4 sm:px-6 h-11 flex items-center justify-between">
@@ -76,7 +76,7 @@
           </svg>
         </button>
 
-        <!-- Desktop Centered Nav Links (Apple 12px style) -->
+        <!-- Desktop Centered Nav Links -->
         <nav class="hidden md:flex items-center justify-center gap-7 lg:gap-9">
           <button type="button" data-nav="home" class="apple-nav-item text-[12px] tracking-[-0.01em] text-[#1d1d1f] dark:text-white transition-colors">
             首頁
@@ -101,16 +101,15 @@
           </button>
         </nav>
 
-        <!-- Right Utility Icons (Search, Theme, Mobile Menu) -->
+        <!-- Right Utility Icons (Inline SVG so they always render) -->
         <div class="flex items-center gap-4 shrink-0">
           <button id="navSearchToggleBtn" type="button" aria-label="搜尋" class="text-[#1d1d1f]/80 dark:text-[#f5f5f7]/80 hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-            <i data-lucide="search" class="w-[15px] h-[15px]"></i>
+            <svg class="w-[15px] h-[15px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
           <button id="themeToggleBtn" type="button" aria-label="切換深淺色模式" class="text-[#1d1d1f]/80 dark:text-[#f5f5f7]/80 hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
-            <i id="themeIconSun" data-lucide="sun" class="w-[15px] h-[15px] hidden dark:block"></i>
-            <i id="themeIconMoon" data-lucide="moon" class="w-[15px] h-[15px] block dark:hidden"></i>
+            <svg class="w-[15px] h-[15px] hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="w-[15px] h-[15px] block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
-          <!-- Apple 2-line Mobile Hamburger -->
           <button id="mobileMenuBtn" type="button" aria-label="開啟選單" class="md:hidden w-5 h-5 flex flex-col justify-center items-center gap-1.5 text-[#1d1d1f] dark:text-white">
             <span id="hamTop" class="w-4 h-[1.5px] bg-current transition-transform duration-200"></span>
             <span id="hamBottom" class="w-4 h-[1.5px] bg-current transition-transform duration-200"></span>
@@ -119,13 +118,13 @@
       </div>
     </header>
 
-    <!-- Apple Frosted Dropdown Curtain (Desktop Mega Menu & Search) -->
+    <!-- Apple Frosted Dropdown Curtain -->
     <div id="navCurtain" class="hidden absolute left-0 right-0 top-11 z-40 bg-[#fbfbfd]/95 dark:bg-[#161617]/95 backdrop-blur-2xl border-b border-[#d2d2d7]/60 dark:border-white/10 shadow-xl">
       <div id="navCurtainInner" class="max-w-[1024px] mx-auto px-6 py-10"></div>
     </div>
   </div>
 
-  <!-- Backdrop Blur Overlay when Curtain is Open -->
+  <!-- Backdrop Blur Overlay -->
   <div id="navBackdrop" class="hidden fixed inset-0 top-11 z-30 bg-black/25 backdrop-blur-sm"></div>
 
   <!-- Mobile Fullscreen Apple Menu -->
@@ -146,7 +145,6 @@
 
     <!-- HOME VIEW -->
     <section id="homeView">
-      <!-- Apple-style Centered Hero -->
       <div class="bg-[#f5f5f7] dark:bg-[#161617] pt-12 sm:pt-16 pb-10 sm:pb-14 px-4 text-center overflow-hidden">
         <div class="max-w-4xl mx-auto">
           <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] leading-[1.08]">
@@ -156,7 +154,6 @@
             數位行銷、AI 影音創作與網頁開發的實戰筆記。
           </p>
 
-          <!-- Dual Pill CTAs -->
           <div class="mt-5 flex items-center justify-center gap-3.5 flex-wrap">
             <a href="#articlesSection" class="px-5 py-2 rounded-full text-sm font-normal bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
               閱讀文章
@@ -166,13 +163,11 @@
             </button>
           </div>
 
-          <!-- Centered Editorial Hardware Mockup -->
           <div class="mt-10 sm:mt-12 flex items-end justify-center gap-3 sm:gap-5 max-w-2xl mx-auto">
             <div class="w-44 sm:w-52 h-60 sm:h-72 rounded-[28px] bg-[#1d1d1f] p-2.5 shadow-2xl border border-black/20 dark:border-white/15 flex flex-col">
               <div class="flex-1 rounded-[20px] bg-gradient-to-b from-[#1c1c1e] via-[#2c2c2e] to-[#0071e3]/35 p-4 flex flex-col justify-between text-left text-white">
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-medium text-[#2997ff]">筆記精選</span>
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#2997ff]"></i>
                 </div>
                 <div>
                   <div class="text-sm font-semibold leading-snug">AI 影音創作工作流</div>
@@ -240,28 +235,22 @@
 
       <!-- Articles Section -->
       <div id="articlesSection" class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-16 space-y-8">
-        <!-- Search & Filter Bar -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
           <div class="relative w-full md:w-64 shrink-0">
-            <i data-lucide="search" class="w-4 h-4 text-[#86868b] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="searchInput" type="search" placeholder="搜尋筆記..." class="w-full pl-9 pr-4 py-2 rounded-full bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-transparent focus:border-[#0071e3] text-sm focus:outline-none transition-colors" />
+            <input id="searchInput" type="search" placeholder="搜尋筆記..." class="w-full px-4 py-2 rounded-full bg-[#f5f5f7] dark:bg-[#1d1d1f] border border-transparent focus:border-[#0071e3] text-sm focus:outline-none transition-colors" />
           </div>
         </div>
 
-        <!-- Active Tag Indicator -->
         <div id="activeTagBanner" class="hidden items-center justify-between px-4 py-2.5 rounded-2xl bg-[#f5f5f7] dark:bg-[#1d1d1f] text-sm">
           <div class="flex items-center gap-2">
-            <i data-lucide="tag" class="w-4 h-4 text-[#0071e3]"></i>
             <span>標籤篩選：<strong id="activeTagName"></strong></span>
           </div>
           <button id="clearTagBtn" type="button" class="text-xs font-medium text-[#0066cc] dark:text-[#2997ff] hover:underline">清除</button>
         </div>
 
-        <!-- Featured Post -->
         <div id="featuredPostContainer"></div>
 
-        <!-- Posts Grid -->
         <div>
           <div class="flex items-center justify-between mb-5">
             <h2 id="feedHeading" class="text-2xl font-semibold tracking-tight">最新文章</h2>
@@ -269,7 +258,6 @@
           </div>
           <div id="postsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
           <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-[#f5f5f7] dark:bg-[#161617]">
-            <i data-lucide="file-search" class="w-10 h-10 mx-auto text-[#86868b] mb-3"></i>
             <h3 class="font-semibold text-base mb-1">找不到符合條件的文章</h3>
             <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] mb-5">試著調整搜尋關鍵字、切換分類，或寫一篇新的筆記。</p>
             <button id="resetFiltersBtn" type="button" class="px-5 py-2 rounded-full text-sm font-medium bg-[#0071e3] text-white hover:bg-[#0077ed] transition-colors">
@@ -289,13 +277,11 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Project 1: 個人 AI Agent -->
         <div class="rounded-3xl bg-black dark:bg-[#161617] text-white p-8 flex flex-col justify-between min-h-[340px] border border-white/10 relative overflow-hidden">
           <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(0,113,227,0.25),transparent_55%)] pointer-events-none"></div>
           <div class="relative z-10 space-y-3">
             <div class="flex items-center justify-between">
               <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-[#2997ff]">AI 助理</span>
-              <i data-lucide="bot" class="w-5 h-5 text-[#2997ff]"></i>
             </div>
             <h2 class="text-2xl font-semibold tracking-tight">個人 AI Agent</h2>
             <p class="text-sm text-[#a1a1a6] leading-relaxed">
@@ -305,18 +291,15 @@
           <div class="relative z-10 pt-6 mt-6 border-t border-white/10 flex items-center justify-between gap-3">
             <span class="text-xs text-[#86868b] font-mono truncate">yujonason84agent.8c267x8g5h.workers.dev</span>
             <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
-              <span>開啟網站</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              <span>開啟網站 ↗</span>
             </a>
           </div>
         </div>
 
-        <!-- Project 2: 終極密碼 -->
         <div class="rounded-3xl bg-[#f5f5f7] dark:bg-[#1d1d1f] text-[#1d1d1f] dark:text-[#f5f5f7] p-8 flex flex-col justify-between min-h-[340px] border border-[#d2d2d7]/50 dark:border-white/10">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
               <span class="inline-block px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-black/40 text-[#0071e3] dark:text-[#2997ff]">互動網頁遊戲</span>
-              <i data-lucide="gamepad-2" class="w-5 h-5 text-[#0071e3] dark:text-[#2997ff]"></i>
             </div>
             <h2 class="text-2xl font-semibold tracking-tight">終極密碼</h2>
             <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
@@ -326,8 +309,7 @@
           <div class="pt-6 mt-6 border-t border-[#d2d2d7]/60 dark:border-white/10 flex items-center justify-between gap-3">
             <span class="text-xs text-[#86868b] font-mono">1234a-eme.pages.dev</span>
             <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-[#0071e3] hover:bg-[#0077ed] text-white transition-colors">
-              <span>開啟網站</span>
-              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              <span>開啟網站 ↗</span>
             </a>
           </div>
         </div>
@@ -354,28 +336,19 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-8 border-t border-[#d2d2d7]/60 dark:border-white/10">
           <div class="p-5 rounded-2xl bg-white dark:bg-[#1d1d1f]">
-            <div class="flex items-center gap-2 font-semibold text-sm mb-1.5">
-              <i data-lucide="palette" class="w-4 h-4 text-[#0071e3]"></i>
-              數位行銷與企劃
-            </div>
+            <div class="font-semibold text-sm mb-1.5">數位行銷與企劃</div>
             <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
               聚焦數位行銷定位、跨境電商內容策略與產品敘事設計。
             </p>
           </div>
           <div class="p-5 rounded-2xl bg-white dark:bg-[#1d1d1f]">
-            <div class="flex items-center gap-2 font-semibold text-sm mb-1.5">
-              <i data-lucide="sparkles" class="w-4 h-4 text-[#0071e3]"></i>
-              AI 視覺與影音剪輯
-            </div>
+            <div class="font-semibold text-sm mb-1.5">AI 視覺與影音剪輯</div>
             <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
               結合 Midjourney、Sora 生成式影像與 Final Cut Pro 剪輯節奏，產出高質感內容。
             </p>
           </div>
           <div class="p-5 rounded-2xl bg-white dark:bg-[#1d1d1f]">
-            <div class="flex items-center gap-2 font-semibold text-sm mb-1.5">
-              <i data-lucide="code-2" class="w-4 h-4 text-[#0071e3]"></i>
-              網頁開發與部署
-            </div>
+            <div class="font-semibold text-sm mb-1.5">網頁開發與部署</div>
             <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
               運用 HTML、Tailwind CSS、Cloudflare Workers 與 Pages，將想法化為線上互動體驗。
             </p>
@@ -383,7 +356,6 @@
         </div>
       </div>
 
-      <!-- Newsletter Card -->
       <div class="rounded-3xl bg-black dark:bg-[#1d1d1f] text-white p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-white/10">
         <div class="space-y-1.5 max-w-md">
           <h2 class="text-xl font-semibold tracking-tight">訂閱最新筆記</h2>
@@ -426,17 +398,16 @@
         </div>
         <div class="flex items-center gap-2">
           <button id="readerLikeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-[#2c2c2e] hover:opacity-80 transition-opacity">
-            <i data-lucide="heart" class="w-3.5 h-3.5"></i>
-            <span id="readerLikeCount">0</span>
+            ♥ <span id="readerLikeCount">0</span>
           </button>
-          <button id="readerBookmarkBtn" type="button" class="p-2 rounded-full bg-[#f5f5f7] dark:bg-[#2c2c2e] hover:opacity-80 transition-opacity" aria-label="收藏文章">
-            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+          <button id="readerBookmarkBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-[#2c2c2e] hover:opacity-80 transition-opacity" aria-label="收藏文章">
+            收藏
           </button>
-          <button id="readerDeleteBtn" type="button" class="hidden p-2 rounded-full text-rose-500 bg-[#f5f5f7] dark:bg-[#2c2c2e] hover:opacity-80 transition-opacity" aria-label="刪除文章">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <button id="readerDeleteBtn" type="button" class="hidden px-3 py-1.5 rounded-full text-xs font-medium text-rose-500 bg-[#f5f5f7] dark:bg-[#2c2c2e] hover:opacity-80 transition-opacity" aria-label="刪除文章">
+            刪除
           </button>
-          <button id="closeReaderBtn" type="button" class="p-2 rounded-full bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#6e6e73] dark:text-[#a1a1a6] hover:opacity-80 transition-opacity" aria-label="關閉閱讀視窗">
-            <i data-lucide="x" class="w-4 h-4"></i>
+          <button id="closeReaderBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#6e6e73] dark:text-[#a1a1a6] hover:opacity-80 transition-opacity" aria-label="關閉閱讀視窗">
+            關閉
           </button>
         </div>
       </div>
@@ -454,13 +425,12 @@
           <div id="readerTags" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <div id="readerCoverBanner" class="w-full h-44 sm:h-56 rounded-2xl mb-8 flex items-center justify-center text-white font-semibold text-xl tracking-tight"></div>
+        <div id="readerCoverBanner" class="w-full h-44 sm:h-56 rounded-2xl mb-8 flex items-center justify-center text-white font-semibold text-2xl tracking-tight"></div>
 
         <div id="readerBody" class="prose-custom text-[#1d1d1f] dark:text-[#e5e5ea] text-base sm:text-[17px]"></div>
 
-        <!-- Comments Section -->
         <div class="mt-12 pt-8 border-t border-[#d2d2d7]/50 dark:border-white/10">
-          <h3 class="font-semibold text-base mb-4 flex items-center gap-2">
+          <h3 class="font-semibold text-base mb-4">
             讀者留言 (<span id="readerCommentCount">0</span>)
           </h3>
 
@@ -487,9 +457,7 @@
     <div class="max-w-2xl mx-auto my-6 bg-white dark:bg-[#161617] rounded-3xl shadow-2xl border border-[#d2d2d7]/50 dark:border-white/10 overflow-hidden">
       <div class="flex items-center justify-between px-6 py-4 border-b border-[#d2d2d7]/50 dark:border-white/10">
         <h2 class="font-semibold text-lg">發表新文章</h2>
-        <button id="closeEditorBtn" type="button" class="p-2 rounded-full bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#6e6e73] dark:text-[#a1a1a6]">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button id="closeEditorBtn" type="button" class="px-3 py-1 rounded-full text-xs bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#6e6e73] dark:text-[#a1a1a6]">關閉</button>
       </div>
       <form id="postForm" class="p-6 space-y-4">
         <div>
@@ -553,13 +521,13 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-[70] hidden items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#1d1d1f] dark:bg-[#f5f5f7] text-white dark:text-[#1d1d1f] text-xs font-medium shadow-lg">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#30d158]"></i>
+    <span class="text-[#30d158]">●</span>
     <span id="toastMsg"></span>
   </div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'zongyan_blog_apple_v4';
+      const STORAGE_KEY = 'zongyan_blog_apple_v5';
 
       const defaultPosts = [
         {
@@ -580,4 +548,95 @@
           body: `## 為什麼品牌需要一套完整的視覺敘事？
 在數位行銷與跨境商務的專案裡，使用者在瀏覽網頁的前三秒，就已經對品牌建立了第一印象。核心不只是做出一個好看的標誌，而是讓文字、留白與互動體驗說同一件事。
 
-## 企劃
+## 企劃落地的三個關鍵步驟
+- **確立核心受眾與語氣**：先定義品牌要跟誰對話、解決什麼痛點，再決定視覺風格。
+- **建立模組化視覺規範**：整理標準色票、字體層級與留白比例，讓每個頁面都保持一致的精緻度。
+- **把企劃變成可互動的原型**：不讓想法只停留在簡報裡，直接用網頁呈現產品故事與使用情境，測試真實回饋。
+
+> 好的設計不只是外觀看起來舒服，而是讓使用者在沒有阻礙的體驗中自然產生信任。`
+        },
+        {
+          id: 'post-ai-video-workflow',
+          title: 'Midjourney × Sora × Final Cut Pro：我的 AI 影音創作工作流',
+          category: 'AI 影音創作',
+          date: '2026-11-20',
+          readTime: '4 分鐘閱讀',
+          featured: false,
+          isCustom: false,
+          gradient: 'from-[#0071e3] via-[#5e5ce6] to-[#bf5af2]',
+          tags: ['Midjourney', 'Sora', 'Final Cut Pro', 'AI 創作'],
+          excerpt: '分享如何將生成式 AI 圖像與影片工具整合進傳統剪輯流程，大幅縮短品牌短影音從發想到成片的時間。',
+          likes: 22,
+          comments: [],
+          body: `## 當生成式 AI 遇上傳統剪輯工作流
+過去製作一支品牌形象短片，往往卡在分鏡繪製與素材拍攝成本；現在透過 Midjourney 與 Sora 搭配 Final Cut Pro，一個人也能完成從概念視覺到成片輸出的完整製作。
+
+## 實戰搭配心得
+- **Midjourney 負責風格定調**：先用精準的光影與材質提示詞產出關鍵幀，確認整體色調與構圖方向。
+- **Sora 補齊動態轉場**：將靜態概念延伸為流暢的鏡頭運動，特別適合抽象品牌氛圍與產品情境展示。
+- **Final Cut Pro 掌握節奏與音效**：最後回到時間軸進行節奏剪輯、調色統一與音效混音，確保成片具備專業的敘事張力。`
+        },
+        {
+          id: 'post-cloudflare-web-craft',
+          title: '用 HTML、Tailwind CSS 與 Cloudflare 快速打造個人作品集',
+          category: '網頁開發',
+          date: '2026-11-08',
+          readTime: '5 分鐘閱讀',
+          featured: false,
+          isCustom: false,
+          gradient: 'from-[#2c2c2e] via-[#48484a] to-[#636366]',
+          tags: ['HTML', 'Tailwind CSS', 'Cloudflare', '前端開發'],
+          excerpt: '不需要複雜的建置工具鏈，用輕量化前端架構搭配自動化部署，打造載入飛快、易於維護的個人網站。',
+          likes: 35,
+          comments: [],
+          body: `## 輕量化架構帶來的自由度
+很多時候我們只需要一個乾淨、好讀、載入速度快的個人空間來展示作品與文章。選擇純 HTML 搭配 Tailwind CSS，可以省去繁瑣的環境設定，把精力專注在排版細節與互動體驗上。
+
+## 為什麼選擇 Cloudflare Pages 與 Workers？
+- **極佳的存取速度與安全性**：內建 SSL 憑證與全球邊緣快取，無論從手機或桌機開啟都非常流暢。
+- **適合打造互動小工具與 AI 應用**：部署後就能立刻透過網址在作品集中展示給大家體驗。`
+        }
+      ];
+
+      let state = {
+        posts: JSON.parse(JSON.stringify(defaultPosts)),
+        likedIds: [],
+        bookmarkedIds: [],
+        darkMode: false,
+        activeView: 'home',
+        activeCategory: '全部',
+        activeTag: '',
+        searchQuery: '',
+        openPostId: null,
+        pendingDeleteId: null
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.posts) && parsed.posts.length > 0) state.posts = parsed.posts;
+            if (Array.isArray(parsed.likedIds)) state.likedIds = parsed.likedIds;
+            if (Array.isArray(parsed.bookmarkedIds)) state.bookmarkedIds = parsed.bookmarkedIds;
+            if (typeof parsed.darkMode === 'boolean') state.darkMode = parsed.darkMode;
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            posts: state.posts,
+            likedIds: state.likedIds,
+            bookmarkedIds: state.bookmarkedIds,
+            darkMode: state.darkMode
+          }));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
