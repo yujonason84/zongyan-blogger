@@ -117,10 +117,10 @@
               數位行銷暨跨境商務 × 創意科技實作
             </div>
             <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
-              記錄品牌企劃、AI 影音與網頁開發的實戰筆記
+              記錄數位行銷、AI 影音與網頁開發的實戰筆記
             </h1>
             <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              嗨，我是游宗諺（Zong-Yan You）。這裡整理了我在品牌視覺設計、生成式 AI 工作流與前端網頁開發上的實驗與作品。
+              嗨，我是游宗諺（Zong-Yan You）。這裡整理了我在數位行銷、生成式 AI 工作流與前端網頁開發上的實驗與作品。
             </p>
           </div>
           <div class="flex items-center gap-4 shrink-0 bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/10">
@@ -140,30 +140,50 @@
         </div>
       </div>
 
-      <!-- Featured Project Quick Banner: 終極密碼 -->
-      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div class="flex items-start gap-4">
-          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-            <i data-lucide="gamepad-2" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">線上作品</span>
-              <h2 class="font-bold text-base">終極密碼互動網頁</h2>
+      <!-- Featured Live Projects Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 個人 AI Agent -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="bot" class="w-5 h-5"></i>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">
-              部署於 Cloudflare Pages 的個人互動網頁小遊戲，歡迎直接點擊體驗！
-            </p>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">AI 專案</span>
+                <h2 class="font-bold text-sm sm:text-base truncate">個人 AI Agent</h2>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">
+                部署於 Cloudflare Workers 的個人專屬 AI Agent 網站。
+              </p>
+            </div>
           </div>
-        </div>
-        <div class="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
-          <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm">
-            <span>前往遊玩</span>
-            <i data-lucide="external-link" class="w-4 h-4"></i>
+          <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-sm">
+            <span>前往使用</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </a>
-          <button id="homeToProjectsBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            全部作品
-          </button>
+        </div>
+
+        <!-- 終極密碼 -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">線上作品</span>
+                <h2 class="font-bold text-sm sm:text-base truncate">終極密碼互動網頁</h2>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">
+                部署於 Cloudflare Pages 的經典終極密碼互動小遊戲。
+              </p>
+            </div>
+          </div>
+          <a href="https://1234a-eme.pages.dev/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors shadow-sm">
+            <span>前往遊玩</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
         </div>
       </div>
 
@@ -211,12 +231,45 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <h1 class="text-2xl font-bold tracking-tight">我的網頁作品集</h1>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">收錄自己設計與開發部署的互動網站與品牌企劃專案。</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">收錄自己設計與開發部署的 AI 工具與互動網站。</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Project 1: 終極密碼 -->
+        <!-- Project 1: 個人 AI Agent -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+          <div class="h-44 bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-6 flex flex-col justify-between text-white">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">AI 助理</span>
+              <i data-lucide="bot" class="w-6 h-6 opacity-90"></i>
+            </div>
+            <div>
+              <div class="text-2xl font-bold">個人 AI Agent</div>
+              <div class="text-xs text-indigo-100 mt-0.5 truncate">yujonason84agent.8c267x8g5h.workers.dev</div>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div class="space-y-2">
+              <h2 class="font-bold text-lg">個人專屬 AI Agent</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                建置並部署於 Cloudflare Workers 的個人 AI Agent 服務，點擊即可直接開啟互動使用。
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">AI Agent</span>
+                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Cloudflare Workers</span>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-xs text-slate-400">狀態：已上線</span>
+              <a href="https://yujonason84agent.8c267x8g5h.workers.dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors">
+                <span>開啟網站</span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: 終極密碼 -->
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
           <div class="h-44 bg-gradient-to-br from-emerald-500 via-teal-600 to-cyan-700 p-6 flex flex-col justify-between text-white">
             <div class="flex items-center justify-between">
@@ -237,7 +290,6 @@
               <div class="flex flex-wrap gap-1.5 pt-2">
                 <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">HTML / CSS / JS</span>
                 <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Cloudflare Pages</span>
-                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">互動遊戲</span>
               </div>
             </div>
             <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -246,39 +298,6 @@
                 <span>開啟網站</span>
                 <i data-lucide="external-link" class="w-4 h-4"></i>
               </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2: zongyan / ZORYA -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-          <div class="h-44 bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-6 flex flex-col justify-between text-white">
-            <div class="flex items-center justify-between">
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">品牌視覺企劃</span>
-              <i data-lucide="layers" class="w-6 h-6 opacity-90"></i>
-            </div>
-            <div>
-              <div class="text-2xl font-bold">zongyan / ZORYA</div>
-              <div class="text-xs text-indigo-100 mt-0.5">個人品牌與視覺識別實驗</div>
-            </div>
-          </div>
-          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
-            <div class="space-y-2">
-              <h2 class="font-bold text-lg">個人品牌視覺與網頁系統</h2>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                結合數位行銷定位、AI 視覺生成（Midjourney / Sora）與前端排版建立的品牌展示空間。
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-2">
-                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">品牌企劃</span>
-                <span class="px-2.5 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Tailwind CSS</span>
-              </div>
-            </div>
-            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-              <span class="text-xs text-slate-400">相關文章已收錄</span>
-              <button id="projectReadBrandBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity">
-                <span>閱讀企劃筆記</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </button>
             </div>
           </div>
         </div>
@@ -295,13 +314,13 @@
           <div class="space-y-2">
             <div class="flex flex-wrap items-center gap-2">
               <h1 class="text-2xl font-bold">游宗諺 (Zong-Yan You)</h1>
-              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">zongyan / ZORYA</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">zongyan</span>
             </div>
             <p class="text-sm text-slate-600 dark:text-slate-300">
-              龍華科技大學 數位行銷暨跨境商務系｜品牌企劃 × AI 視覺創作 × 網頁開發
+              龍華科技大學 數位行銷暨跨境商務系｜數位行銷 × AI 視覺創作 × 網頁開發
             </p>
             <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-              我相信好的數位產品需要同時具備「品牌敘事力」與「技術實作力」。平常除了研究跨境商務與品牌視覺，也喜歡用 Python、HTML/Tailwind CSS 與 Cloudflare Pages 打造各種互動網頁與創作實驗。
+              我相信好的數位產品需要同時具備「品牌敘事力」與「技術實作力」。平常除了研究跨境商務與品牌視覺，也喜歡用 Python、HTML/Tailwind CSS、Cloudflare Workers 與 Cloudflare Pages 打造個人 AI Agent 與互動網頁作品。
             </p>
           </div>
         </div>
@@ -313,7 +332,7 @@
               品牌企劃與行銷
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              聚焦個人品牌（zongyan、ZORYA）視覺定位、跨境電商內容策略與產品敘事設計。
+              聚焦數位行銷視覺定位、跨境電商內容策略與產品敘事設計。
             </p>
           </div>
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
@@ -328,10 +347,10 @@
           <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60">
             <div class="flex items-center gap-2 font-semibold text-sm mb-1.5 text-sky-600 dark:text-sky-400">
               <i data-lucide="code-2" class="w-4 h-4"></i>
-              網頁開發與部署
+              網頁開發與 AI Agent
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              運用 HTML、Tailwind CSS、Python 與 Cloudflare Pages，打造包含終極密碼等互動網頁作品。
+              運用 HTML、Tailwind CSS、Cloudflare Workers 與 Pages，打造個人 AI Agent 與終極密碼等互動網站。
             </p>
           </div>
         </div>
@@ -342,7 +361,7 @@
         <div class="space-y-1.5 max-w-lg">
           <h2 class="text-lg font-bold">訂閱部落格更新通知</h2>
           <p class="text-sm text-indigo-100">
-            有新的品牌企劃筆記、AI 影音實驗或前端開發分享時，第一時間收到通知。
+            有新的數位行銷筆記、AI 影音實驗或前端開發分享時，第一時間收到通知。
           </p>
         </div>
         <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
@@ -516,30 +535,30 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'zongyan_blog_clean_v2';
+      const STORAGE_KEY = 'zongyan_blog_clean_v4';
 
       const defaultPosts = [
         {
-          id: 'post-brand-zorya-storytelling',
-          title: '從品牌視覺到跨境敘事：打造 zongyan 與 ZORYA 的企劃筆記',
+          id: 'post-brand-storytelling',
+          title: '從品牌視覺到跨境敘事：數位行銷企劃實戰筆記',
           category: '數位行銷',
           date: '2026-12-01',
           readTime: '5 分鐘閱讀',
           featured: true,
           isCustom: false,
           gradient: 'from-indigo-600 via-violet-600 to-purple-700',
-          tags: ['品牌企劃', '數位行銷', 'ZORYA', '視覺定位'],
-          excerpt: '拆解如何從色彩情緒板、包裝語言到數位觸點，為個人與新創品牌建立一致且具辨識度的敘事系統。',
+          tags: ['品牌企劃', '數位行銷', '視覺定位'],
+          excerpt: '拆解如何從色彩情緒板、包裝語言到數位觸點，為品牌建立一致且具辨識度的敘事系統。',
           likes: 28,
           comments: [
             { author: '小宇', text: '把情緒板和數位體驗串在一起很有系統感！', time: '2026-12-02' }
           ],
           body: `## 為什麼品牌需要一套完整的視覺敘事？
-在數位行銷與跨境商務的專案裡，消費者在滑過手機螢幕的前三秒，就已經對品牌建立了第一印象。無論是個人品牌 zongyan 還是概念品牌 ZORYA，核心都不只是做出一個好看的 Logo，而是讓文字、色彩與互動體驗說同一件事。
+在數位行銷與跨境商務的專案裡，消費者在滑過手機螢幕的前三秒，就已經對品牌建立了第一印象。核心不只是做出一個好看的 Logo，而是讓文字、色彩與互動體驗說同一件事。
 
 ## 企劃落地的三個關鍵步驟
 - **確立核心受眾與語氣**：先定義品牌要跟誰對話、解決什麼痛點，再決定視覺是溫暖極簡還是前衛科技。
-- **建立模組化情緒板**：整理標準色票、字體層級與實拍／mockup 構圖規範，讓後續的社群貼文與網站頁面保持一致。
+- **建立模組化情緒板**：整理標準色票、字體層級與構圖規範，讓後續的社群貼文與網站頁面保持一致。
 - **把企劃變成可互動的原型**：不讓想法只停留在簡報裡，直接用網頁呈現產品故事與使用情境，測試真實回饋。
 
 > 好的品牌企劃不只是包裝產品，而是替使用者創造一個願意停留與信任的空間。`
@@ -581,10 +600,10 @@
           body: `## 輕量化架構帶來的自由度
 很多時候我們只需要一個乾淨、好讀、載入速度快的個人空間來展示作品與文章。選擇純 HTML 搭配 Tailwind CSS，可以省去繁瑣的環境設定，把精力專注在排版細節與互動體驗上。
 
-## 為什麼選擇 Cloudflare Pages？
+## 為什麼選擇 Cloudflare Pages 與 Workers？
 - **零門檻自動化部署**：只要將程式碼推上 GitHub，幾秒鐘就能自動完成全球邊緣節點發布。
 - **極佳的存取速度與安全性**：內建 SSL 憑證與全球 CDN 快取，無論從手機或桌機開啟都非常流暢。
-- **適合打造互動小工具**：像是「終極密碼」這類輕量互動網頁，部署後就能立刻透過網址分享給朋友體驗。`
+- **適合打造互動小工具與 AI 應用**：像是個人 AI Agent 與「終極密碼」這類專案，部署後就能立刻透過網址分享體驗。`
         }
       ];
 
@@ -952,12 +971,6 @@
         document.getElementById('navProjectsBtn').addEventListener('click', () => switchView('projects'));
         document.getElementById('navAboutBtn').addEventListener('click', () => switchView('about'));
         document.getElementById('navWriteBtn').addEventListener('click', openEditor);
-
-        document.getElementById('homeToProjectsBtn').addEventListener('click', () => switchView('projects'));
-        document.getElementById('projectReadBrandBtn').addEventListener('click', () => {
-          switchView('home');
-          openReader('post-brand-zorya-storytelling');
-        });
 
         document.getElementById('footerHomeBtn').addEventListener('click', () => switchView('home'));
         document.getElementById('footerProjectsBtn').addEventListener('click', () => switchView('projects'));
